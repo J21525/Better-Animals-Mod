@@ -84,7 +84,7 @@ ModelDescription model
 
 LivestockDescription livestock
 {
-	ComponentDescription _additionalRawMaterial = "Template\RawMaterialEgg.rsc";
-	float _additionalCreateInMonths = 1.0;
+	ComponentDescription _additionalRawMaterial = "Template\RawMaterialDuckEgg.rsc";
+	float _additionalCreateInMonths = 1.5;
 	ResourceLimit _resourceLimit = Food;
 }

@@ -82,5 +82,6 @@ MapGenerator defaults
 		"Template/Pig.rsc"
 		"Template/Turkey.rsc"
 		"Template/Rabbit.rsc"
+		"Template/Horse.rsc"
 	]
 }

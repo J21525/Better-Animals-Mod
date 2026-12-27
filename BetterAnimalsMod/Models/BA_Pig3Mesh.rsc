@@ -1,7 +1,7 @@
 GraphicsMesh resource
 {
 	String _meshName = "Models\BA_Pig3.fbx";
-	float _scale = 1.0;
+	float _scale = 0.65;
 	int _instanceCount = -1;
 	float _maxDepthDraw = 80.0;
 

@@ -23,10 +23,10 @@ ModelDescription model
 	MeshGroup _meshes
 	[
 		{ 
-			AnimationGroup _animations = "Models\Animals\Chicken\ChickenAnims.rsc";
+			AnimationGroup _animations = "Models\ChickenAnims.rsc";
 			GraphicsMesh _mesh 
 			[ 
-				"Models\Animals\Chicken\ChickenMesh.rsc" 
+				"Models\ChickenMesh.rsc" 
 			] 
 		}
 	]

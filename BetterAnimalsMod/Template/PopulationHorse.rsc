@@ -20,8 +20,8 @@ PopulationDescription population
 	int _largeCellSize = 64;
 
 	// pathing info
-	PathBits _allowedPathing = Fast | Faster | Normal | Obstacle;
-	PathBits _disallowedPathing = Immovable | Unusable | Occasional;
+	PathBits _allowedPathing = Fast | Faster | Normal;
+	PathBits _disallowedPathing = Immovable | Unusable | Occasional | Obstacle;
 	bool _disallowZoneEntities = true;
 
 	// population

@@ -1,17 +1,16 @@
-// Placeholder: uses the chicken FBX until the real model is ready
 GraphicsMesh resource
 {
-	String _meshName = "Models\WhiteChicken.fbx";
-	float _scale = 2.0;
+	String _meshName = "Models\BA_Turkey1.fbx";
+	float _scale = 0.7;
 	int _instanceCount = -1;
-	float _maxDepthDraw = 60.0;
+	float _maxDepthDraw = 80.0;
 
 	DetailLevel _detailLevel
 	[
 		{
 			float _transitionDistance = 10000.0;
 			String _subObject = "root";
-			ImageBuffer _image = "Models\MaterialInstance\WhiteChickenAO.rsc";
+			ImageBuffer _image = "Models\MaterialInstance\BA_Turkey1AO.rsc";
 		}
 	]
 }

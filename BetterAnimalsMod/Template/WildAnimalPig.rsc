@@ -23,19 +23,17 @@ ModelDescription model
 	MeshGroup _meshes
 	[
 		{
-			AnimationGroup _animations = "Models\PigAnims.rsc";
+			AnimationGroup _animations = "Models\WildPigAnims.rsc";
 			GraphicsMesh _mesh
 			[
-				"Models\BA_Pig1Mesh.rsc"
-				"Models\BA_Pig2Mesh.rsc"
-				"Models\BA_Pig3Mesh.rsc"
+				"Models\WildPigMesh.rsc"
 			]
 		}
 	]
 
 	int _displayIndex = 0;
 	int _subIndex = 0;
-	bool _randomIndex = true;
+	bool _randomIndex = false;
 }
 
 

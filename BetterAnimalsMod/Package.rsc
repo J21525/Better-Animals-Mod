@@ -2,10 +2,10 @@ PackageFile farmAnimals
 {
 	String _name = "Farm Animals";
 	String _author = "Josue Garcia";
-	String _description = "New livestock and wild herds: pigs, donkeys, horses and more.";
+	String _description = "New livestock and wild herds: goats, pigs, donkeys, horses, ducks, turkeys and more.";
 	String _icon = "icon.png";
 	String _preview = "preview.jpg";
-	int _userVersion = 1;
+	int _userVersion = 2;
 
 	// all files in resource directory
 	String _includeList

@@ -23,10 +23,10 @@ ModelDescription model
 	MeshGroup _meshes
 	[
 		{ 
-			AnimationGroup _animations = "Models\Animals\Cow\CowAnims.rsc";
+			AnimationGroup _animations = "Models\CowAnims.rsc";
 			GraphicsMesh _mesh 
 			[ 
-				"Models\Animals\Cow\CowMesh.rsc" 
+				"Models\CowMesh.rsc" 
 			] 
 		}
 	]
@@ -60,7 +60,7 @@ AnimalDescription animal
 
 CharacterDescription character
 {
-	float _headingOffset = 180.0;
+	float _headingOffset = 90.0;
 	float _turnFilter = 0.97;
 	float _defaultAnimationBlendTime = 0.33;
 	float _minHeight = -1.2;
