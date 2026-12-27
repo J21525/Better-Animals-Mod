@@ -2,7 +2,7 @@
 **Better Animals** is a mod for Banished. It adds a new range of animals, reworks some of the vanilla ones and gives more weight to hunting and trading.
 
 ## Version and Info
-Version 0.2.0
+Version 0.2.1
 
 - New rigged and animated models for cows, chickens, goats, turkeys, ducks, horses and wild pigs. Each one has a walk and three idle animations.
 - Goats, turkeys and ducks no longer use the Toolkit chicken as a placeholder, and they have their own icons.
@@ -75,6 +75,8 @@ The new animations all use the same frames (24 fps):
 | Idle1, graze or peck | 140 to 220 |
 | Idle2, shake or flap | 230 to 310 |
 
+The game moves an animal by the distance its `root` node travels during `Walk`. A model whose `root` stays still in that range will not move around the map. In the idle animations `root` must stay in place.
+
 ### Going back to the vanilla cows and chickens
 To restore them in pastures, remove `Template/LivestockCow.rsc` and `Template/LivestockChicken.rsc`, along with their two lines in `farmAnimalsResources.rsc`.
 
@@ -86,6 +88,9 @@ To restore them in pastures, remove `Template/LivestockCow.rsc` and `Template/Li
 - Special meals and workstations.
 
 ## Changelog
+### 0.2.1
+- Fixed the new animals staying in place: their `root` node now moves forward during the walk animation.
+
 ### 0.2.0
 - Added new models for cows, chickens, goats, turkeys, ducks, horses and wild pigs.
 - Added horses as livestock, and to the possible starting animals.

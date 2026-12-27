@@ -33,6 +33,7 @@ FPS = 24
 WALK = (10, 42)
 IDLES = ((50, 130), (140, 220), (230, 310))
 LAST_FRAME = 320
+WALK_SWING = {"quadruped": 20, "bird": 24}    # grados que oscila la pata a cada lado
 
 GRID, CELL_PX = 4, 32    # paleta: 4 x 4 colores en una textura de 128 px
 AO_GRID = 5              # segundo canal UV: hasta 25 piezas sin solaparse
@@ -360,7 +361,7 @@ def quadruped_pose(anim, t, graze):
     pose = {}
     if anim == "walk":
         for name, phase in (("BackL", 0.0), ("FrontL", 0.25), ("BackR", 0.5), ("FrontR", 0.75)):
-            up, low = step(t + phase, 20, 38)
+            up, low = step(t + phase, WALK_SWING["quadruped"], 38)
             pose[f"{name[:-1]}Up{name[-1]}"] = (up, 0, 0)
             pose[f"{name[:-1]}Low{name[-1]}"] = (low, 0, 0)
         nod = math.sin(4 * math.pi * t)
@@ -393,7 +394,7 @@ def bird_pose(anim, t, graze):
     pose = {}
     if anim == "walk":
         for side, phase in (("L", 0.0), ("R", 0.5)):
-            up, low = step(t + phase, 24, 45)
+            up, low = step(t + phase, WALK_SWING["bird"], 45)
             pose[f"Up{side}"] = (up, 0, 0)
             pose[f"Low{side}"] = (low, 0, 0)
             pose[f"Foot{side}"] = (-(up + low), 0, 0)
@@ -427,7 +428,25 @@ def pose_at(frame, pose_func, graze):
     return {}
 
 
+def walk_distance(rig):
+    """Metros que avanza el animal en un ciclo de caminar sin que patinen las patas."""
+    if "FrontUpL" in rig.data.bones:
+        hip, swing = "FrontUpL", WALK_SWING["quadruped"]
+    else:
+        hip, swing = "UpL", WALK_SWING["bird"]
+    return 4 * rig.data.bones[hip].head_local.z * math.sin(math.radians(swing))
+
+
 def animate(rig, pose_func, graze):
+    # Banished mueve al animal según lo que avanza el nodo «root» durante Walk. Si
+    # root no se desplaza, el animal se queda clavado en el sitio.
+    distance = walk_distance(rig)
+    for frame in range(LAST_FRAME + 1):
+        progress = (frame - WALK[0]) / (WALK[1] - WALK[0])
+        walking = WALK[0] - 4 <= frame <= WALK[1] + 4
+        rig.location.x = distance * progress if walking else 0.0
+        rig.keyframe_insert("location", frame=frame)
+
     rest = {bone.name: bone.matrix_local.to_3x3() for bone in rig.data.bones}
     for pose_bone in rig.pose.bones:
         pose_bone.rotation_mode = "QUATERNION"
