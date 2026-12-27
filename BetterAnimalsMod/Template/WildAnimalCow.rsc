@@ -26,14 +26,18 @@ ModelDescription model
 			AnimationGroup _animations = "Models\CowAnims.rsc";
 			GraphicsMesh _mesh 
 			[ 
-				"Models\CowMesh.rsc" 
+				"Models\BA_CowP1Mesh.rsc"
+				"Models\BA_CowP2Mesh.rsc"
+				"Models\BA_CowP3Mesh.rsc"
+				"Models\BA_CowP4Mesh.rsc"
+				"Models\BA_CowP5Mesh.rsc"
 			] 
 		}
 	]
 
 	int _displayIndex = 0;
 	int _subIndex = 0;	
-	bool _randomIndex = false;
+	bool _randomIndex = true;
 }
 
 

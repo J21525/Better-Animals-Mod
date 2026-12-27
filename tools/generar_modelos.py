@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Genera los modelos animados propios de Better Animals.
+Las vacas tienen su propio script: generar_vacas.py.
 
 Uso (siempre en segundo plano, para no tocar una escena abierta):
     blender -b --python "tools/generar_modelos.py"
@@ -40,7 +41,6 @@ AO_GRID = 5              # segundo canal UV: hasta 25 piezas sin solaparse
 TO_GAME = Matrix.Rotation(math.pi / 2, 3, "Z")    # de -Y a +X
 
 PALETTE = {
-    "cow_body": (0.35, 0.25, 0.15), "cow_muzzle": (0.7, 0.5, 0.3), "cow_horn": (0.5, 0.35, 0.25),
     "goat_body": (0.4, 0.35, 0.3), "goat_muzzle": (0.7, 0.55, 0.45), "goat_horn": (0.6, 0.4, 0.25),
     "chicken_body": (0.75, 0.35, 0.2), "chicken_head": (0.65, 0.4, 0.25), "chicken_wattle": (0.9, 0.3, 0.15),
     "turkey_body": (0.35, 0.3, 0.25), "turkey_head": (0.7, 0.5, 0.35),
@@ -199,27 +199,6 @@ class Builder:
 # ============================================================================
 # Animales
 # ============================================================================
-
-def build_cow(b):
-    b.spine((0, 0.1, 1.0), (0, -0.65, 1.12), (0, -1.02, 1.38), (0, -1.53, 1.11), (0, 0.97, 1.20), (0, 1.08, 0.6))
-    b.tube("cow_body", [((0, 1.00, 1.08), 0.18, 0.22), ((0, 0.80, 1.05), 0.32, 0.36), ((0, 0.10, 0.98), 0.38, 0.42),
-                        ((0, -0.55, 1.02), 0.33, 0.40), ((0, -0.85, 1.10), 0.20, 0.27)], "Body", 10)
-    b.tube("cow_body", [((0, -0.65, 1.12), 0.20, 0.30), ((0, -1.10, 1.32), 0.14, 0.18)], ["Body", "Neck"])
-    b.tube("cow_body", [((0, -0.98, 1.42), 0.13, 0.13), ((0, -1.15, 1.36), 0.15, 0.16),
-                        ((0, -1.40, 1.20), 0.10, 0.12)], "Head")
-    b.tube("cow_muzzle", [((0, -1.36, 1.22), 0.105, 0.12), ((0, -1.53, 1.11), 0.10, 0.09)], "Head")
-    b.mirror("cow_horn", [((0.09, -1.03, 1.50), 0.035, 0.035), ((0.24, -1.05, 1.56), 0.028, 0.028),
-                          ((0.29, -1.08, 1.70), 0.008, 0.008)], "Head")
-    b.mirror("cow_body", [((0.12, -1.02, 1.42), 0.03, 0.03), ((0.22, -1.01, 1.41), 0.05, 0.025),
-                          ((0.31, -1.00, 1.37), 0.012, 0.01)], "Head")
-    b.eyes(0.135, -1.20, 1.38, 0.05)
-    b.legs("Front", "cow_body", 0.21, -0.55, 0.85, 0.12, 0.06, 0.09)
-    b.legs("Back", "cow_body", 0.21, 0.72, 0.90, 0.14, 0.06, 0.09)
-    b.blob("cow_muzzle", (0, 0.45, 0.58), (0.30, 0.34, 0.20), "Body")
-    b.tube("cow_body", [((0, 0.97, 1.20), 0.035, 0.035), ((0, 1.07, 0.95), 0.025, 0.025),
-                        ((0, 1.08, 0.60), 0.02, 0.02)], ["Body", "Tail", "Tail"], 5)
-    b.blob("hoof", (0, 1.08, 0.53), (0.08, 0.08, 0.20), "Tail")
-
 
 def build_goat(b):
     b.spine((0, 0, 0.56), (0, -0.34, 0.64), (0, -0.52, 0.89), (0, -0.77, 0.76), (0, 0.45, 0.68), (0, 0.56, 0.75))
@@ -586,7 +565,6 @@ def render_icons(body, singular, plural):
 
 # (nombre del archivo, constructor, animación, inclinación al comer, iconos)
 ANIMALS = [
-    ("BA_Cow1", build_cow, quadruped_pose, 65, None),
     ("BA_Goat1", build_goat, quadruped_pose, 85, ("Goat", "Goats")),
     ("BA_FarmHorse1", build_horse, quadruped_pose, 85, ("Horse", "Horses")),
     ("BA_WildPig1", build_pig, quadruped_pose, 40, None),
