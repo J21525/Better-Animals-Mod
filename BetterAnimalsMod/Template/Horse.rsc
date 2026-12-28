@@ -67,20 +67,38 @@ AnimalDescription animal
 
 ModelDescription model
 {
+	// one group per variant: _randomIndex picks a group, not a mesh inside a group
 	MeshGroup _meshes
 	[
 		{
-			AnimationGroup _animations = "Models\FarmHorseAnims.rsc";
-			GraphicsMesh _mesh
-			[
-				"Models\FarmHorseMesh.rsc"
-			]
+			AnimationGroup _animations = "Models\HorseAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Horse1Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\HorseAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Horse2Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\HorseAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Horse3Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\HorseAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Horse4Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\HorseAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Horse5Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\HorseAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Horse6Mesh.rsc" ]
 		}
 	]
 
 	int _displayIndex = 0;
 	int _subIndex = 0;
-	bool _randomIndex = false;
+	bool _randomIndex = true;
 }
 
 LivestockDescription livestock

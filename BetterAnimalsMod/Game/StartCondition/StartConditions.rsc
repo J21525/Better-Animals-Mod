@@ -45,6 +45,10 @@ MapGenerator defaults
 		"Template/PopulationCow.rsc",
 		"Template/PopulationSheep.rsc",
 		"Template/PopulationChicken.rsc",
+		"Template/PopulationBear.rsc",
+		"Template/PopulationBison.rsc",
+		"Template/PopulationFox.rsc",
+		"Template/PopulationWolf.rsc",
 	]
 
 	WeakComponentDescription _initialPlantList
@@ -83,5 +87,7 @@ MapGenerator defaults
 		"Template/Turkey.rsc"
 		"Template/Rabbit.rsc"
 		"Template/Horse.rsc"
+		"Template/Llama.rsc"
+		"Template/GuineaPig.rsc"
 	]
 }

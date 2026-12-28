@@ -20,16 +20,32 @@ WildAnimalDescription wildanimal
 
 ModelDescription model
 {
+	// one group per variant: _randomIndex picks a group, not a mesh inside a group
 	MeshGroup _meshes
 	[
 		{
 			AnimationGroup _animations = "Models\HorseAnims.rsc";
-			GraphicsMesh _mesh
-			[
-				"Models\BA_Horse1Mesh.rsc"
-				"Models\BA_Horse2Mesh.rsc"
-				"Models\BA_Horse3Mesh.rsc"
-			]
+			GraphicsMesh _mesh [ "Models\BA_Horse1Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\HorseAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Horse2Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\HorseAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Horse3Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\HorseAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Horse4Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\HorseAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Horse5Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\HorseAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Horse6Mesh.rsc" ]
 		}
 	]
 

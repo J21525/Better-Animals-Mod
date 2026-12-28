@@ -12,7 +12,7 @@ Opciones (después de «--»):
     --niveles Low,High   generar solo algunos niveles
     --blend              guardar además un .blend por modelo con todos sus niveles
     --mod CARPETA        escribir directamente en BetterAnimalsMod: un FBX por modelo
-                         con los 4 niveles dentro (los usa _detailLevel) y sus texturas
+                         con Ultra, High y Mid dentro (los usa _detailLevel) y sus texturas
 
 También se puede abrir en la pestaña Scripting de Blender y pulsar «Run Script»;
 en ese caso se vacía la escena abierta, así que hazlo en un archivo nuevo.
@@ -1233,7 +1233,7 @@ def generate(key, folder, levels):
     return report
 
 
-GAME_LEVELS = (("root", "Ultra"), ("root_high", "High"), ("root_mid", "Mid"), ("root_low", "Low"))
+GAME_LEVELS = (("root", "Ultra"), ("root_high", "High"), ("root_mid", "Mid"))
 GAME_GRAZE = (57, 49, -44)
 
 
@@ -1315,7 +1315,7 @@ def nest_meshes(path, pairs):
 
 
 def generate_game(key, mod, bones):
-    """FBX único con los 4 niveles; cada uno cuelga de su propio armature."""
+    """FBX único con los niveles de GAME_LEVELS; cada uno cuelga de su propio armature."""
     cfg = MODELS[key]
     name = "BA_Cow" + key
     materials = os.path.join(mod, "Models", "MaterialInstance")

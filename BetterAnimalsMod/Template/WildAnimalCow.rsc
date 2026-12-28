@@ -20,23 +20,33 @@ WildAnimalDescription wildanimal
 
 ModelDescription model
 {
+	// one group per variant: _randomIndex picks a group, not a mesh inside a group
 	MeshGroup _meshes
 	[
-		{ 
+		{
 			AnimationGroup _animations = "Models\CowAnims.rsc";
-			GraphicsMesh _mesh 
-			[ 
-				"Models\BA_CowP1Mesh.rsc"
-				"Models\BA_CowP2Mesh.rsc"
-				"Models\BA_CowP3Mesh.rsc"
-				"Models\BA_CowP4Mesh.rsc"
-				"Models\BA_CowP5Mesh.rsc"
-			] 
+			GraphicsMesh _mesh [ "Models\BA_CowP1Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\CowAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_CowP2Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\CowAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_CowP3Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\CowAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_CowP4Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\CowAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_CowP5Mesh.rsc" ]
 		}
 	]
 
 	int _displayIndex = 0;
-	int _subIndex = 0;	
+	int _subIndex = 0;
 	bool _randomIndex = true;
 }
 

@@ -5,7 +5,7 @@ GraphicsMesh resource
 	int _instanceCount = -1;
 	float _maxDepthDraw = 80.0;
 
-	// from closest to farthest: Ultra, High, Mid, Low
+	// from closest to farthest: Ultra, High, Mid
 	DetailLevel _detailLevel
 	[
 		{
@@ -14,18 +14,13 @@ GraphicsMesh resource
 			ImageBuffer _image = "Models\MaterialInstance\BA_CowP5AO.rsc";
 		}
 		{
-			float _transitionDistance = 40.0;
+			float _transitionDistance = 45.0;
 			String _subObject = "root_high";
 			ImageBuffer _image = "Models\MaterialInstance\BA_CowP5AO.rsc";
 		}
 		{
-			float _transitionDistance = 65.0;
-			String _subObject = "root_mid";
-			ImageBuffer _image = "Models\MaterialInstance\BA_CowP5AO.rsc";
-		}
-		{
 			float _transitionDistance = 10000.0;
-			String _subObject = "root_low";
+			String _subObject = "root_mid";
 			ImageBuffer _image = "Models\MaterialInstance\BA_CowP5AO.rsc";
 		}
 	]

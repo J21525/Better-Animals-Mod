@@ -3,7 +3,7 @@ AnimationGroup resource
 	Animation _animations
 	[
 		{
-			String _meshName = "Models\GoatMesh.rsc"; String _sourceName = "Models\BA_Goat1.fbx";
+			String _meshName = "Models\BA_Goat1Mesh.rsc"; String _sourceName = "Models\BA_Goat1.fbx";
 			String _name = "Walk";
 			int _startFrame = 10;
 			int _endFrame = 42;
@@ -13,7 +13,7 @@ AnimationGroup resource
 			int _maxInstances = 3;
 		}
 		{
-			String _meshName = "Models\GoatMesh.rsc"; String _sourceName = "Models\BA_Goat1.fbx";
+			String _meshName = "Models\BA_Goat1Mesh.rsc"; String _sourceName = "Models\BA_Goat1.fbx";
 			String _name = "Idle0";
 			int _startFrame = 50;
 			int _endFrame = 130;
@@ -25,7 +25,7 @@ AnimationGroup resource
 			Event _events [	{ int _frameId = 70; AnimationEvent _event = "Audio/Animal/Sheep.rsc:event"; } ]
 		}
 		{
-			String _meshName = "Models\GoatMesh.rsc"; String _sourceName = "Models\BA_Goat1.fbx";
+			String _meshName = "Models\BA_Goat1Mesh.rsc"; String _sourceName = "Models\BA_Goat1.fbx";
 			String _name = "Idle1";
 			int _startFrame = 140;
 			int _endFrame = 220;
@@ -37,7 +37,7 @@ AnimationGroup resource
 			Event _events [	{ int _frameId = 160; AnimationEvent _event = "Audio/Animal/Sheep.rsc:event"; } ]
 		}
 		{
-			String _meshName = "Models\GoatMesh.rsc"; String _sourceName = "Models\BA_Goat1.fbx";
+			String _meshName = "Models\BA_Goat1Mesh.rsc"; String _sourceName = "Models\BA_Goat1.fbx";
 			String _name = "Idle2";
 			int _startFrame = 230;
 			int _endFrame = 310;

@@ -2,47 +2,48 @@
 **Better Animals** is a mod for Banished. It adds a new range of animals, reworks some of the vanilla ones and gives more weight to hunting and trading.
 
 ## Version and Info
-Version 0.3.0
+Version 0.5.0
 
-- New rigged and animated models for cows, chickens, goats, turkeys, ducks, horses and wild pigs. Each one has a walk and three idle animations.
-- Goats, turkeys and ducks no longer use the Toolkit chicken as a placeholder, and they have their own icons.
-- Horses can now be raised in pastures.
-- Vanilla cows and chickens use the new models, both in pastures and in wild herds.
-- Cows have five models: three cows and two bulls. Each animal gets one at random. They only differ in looks: products, prices, growth and behavior are the same for all of them.
-- Cow models change quality with the camera distance.
-- Wild pigs have their own model. Farm pigs keep the three pink variants.
+- 16 animals with 79 models. Every animal in a pasture or in the wild gets one of its species' models at random. Models only differ in looks: products, prices, growth and behavior are the same for the whole species.
+- Each model has three quality levels, chosen by camera distance.
+- Each model has a walk and three idle animations. Rabbits hop, birds peck and flap their wings, and bears, wolves, foxes, rabbits and guinea pigs raise their heads to look around.
+- New livestock: llamas and guinea pigs.
+- New wild herds: bears, bison, foxes and wolves.
+- Vanilla cows, chickens and sheep use the new models. Deer are still the vanilla ones.
 
 Still based on Toolkit or vanilla content:
 
-- Rabbits use the Toolkit chicken model and icon.
-- Sounds are the vanilla ones. Goats use the sheep sound, ducks and turkeys use the chicken sound, and horses, donkeys and pigs are silent.
-- Meats are vanilla ones. Only duck and turkey eggs are unique.
+- Meats, leather and wool are the vanilla ones. Only duck and turkey eggs are unique.
+- Sounds are the vanilla ones. Goats use the sheep sound, ducks and turkeys use the chicken sound, and bison use the cow sound. The other new animals are silent.
+- Bears, wolves and foxes behave like any other wild herd: they roam, rest and can be hunted. They do not attack citizens or livestock, because the Mod Kit has no setting for that.
 
 ## Animals
 
 ### Livestock
-| Animal | Model | Products |
+| Animal | Models | Products |
 | --- | --- | --- |
-| Goats | New | Mutton, leather |
-| Horses | New (livestock added in 0.2.0) | Venison, leather |
-| Ducks | New | Chicken meat, duck eggs |
-| Turkeys | New | Chicken meat, turkey eggs |
-| Cows (vanilla) | Five variants | Beef, leather |
-| Chickens (vanilla) | New | Chicken meat, eggs |
-| Pigs | Three variants | Beef, leather |
-| Donkeys | Three variants | Leather |
-| Rabbits | Placeholder | Chicken meat |
-| Sheep (vanilla) | Vanilla | Vanilla |
+| Chickens (vanilla) | 8 | Chicken meat, eggs |
+| Cows (vanilla) | 5 | Beef, leather |
+| Donkeys | 4 | Leather |
+| Ducks | 5 | Chicken meat, duck eggs |
+| Goats | 7 | Mutton, leather |
+| Guinea pigs | 5 | Chicken meat |
+| Horses | 6 | Venison, leather |
+| Llamas | 4 | Mutton, leather, wool |
+| Pigs | 6 | Beef, leather |
+| Rabbits | 6 | Chicken meat |
+| Sheep (vanilla) | 6 | Mutton, wool |
+| Turkeys | 4 | Chicken meat, turkey eggs |
 
 ### Wild herds
-| Herd | Model |
-| --- | --- |
-| Pigs | New wild pig |
-| Cows | Five variants |
-| Chickens | New |
-| Horses | Three variants |
-| Sheep | Vanilla |
-| Deer | Vanilla |
+| Herd | Models | Animals per herd | Products |
+| --- | --- | --- | --- |
+| Bears | 2 | 1 to 2 | Venison, leather |
+| Bison | 4 | 5 to 10 | Beef, leather |
+| Foxes | 3 | 1 to 3 | Leather |
+| Wolves | 4 | 3 to 6 | Leather |
+| Pigs, horses, cows, sheep and chickens | Same as livestock | Unchanged | Unchanged |
+| Deer | Vanilla | Vanilla | Vanilla |
 
 All the livestock above can appear at the start of a game when the difficulty gives you animals (Easy).
 
@@ -61,37 +62,35 @@ If you had built an older version, delete `BetterAnimalsMod/bin` and `BetterAnim
 - `BetterAnimalsMod/Models/MaterialInstance`: materials and textures. Each material has the same name as the material inside its `.fbx`.
 - `BetterAnimalsMod/UI`: names and icons.
 - `BetterAnimalsMod/Game/StartCondition`: starting conditions and wild herds.
-- `tools/generar_modelos.py`: Blender script that creates the new models, except the cows.
-- `tools/generar_vacas.py`: Blender script that creates the cows.
-- `tools/cows_high_only`: alternative cow meshes with a single quality level.
+- `tools/generar_animales.py`: Blender script that creates every animal except the cows.
+- `tools/animales_datos.py`: shapes and colors of those animals.
+- `tools/generar_vacas.py`: Blender script that creates the cows. The other script also needs it.
 
-### Changing the new models
-- **Size:** edit `_scale` in the animal's `*Mesh.rsc`.
-- **Colors:** edit `BA_*.png` in `MaterialInstance`.
-- **Shape or animations:** edit the script and run `blender -b --python tools/generar_modelos.py` from the project folder. It overwrites the new `BA_*.fbx` files, their textures and their icons.
+### Models
+Files are named `BA_<Animal><number>`, such as `BA_Horse3`, and the number matches the reference image. Cows are `BA_CowP1` to `BA_CowP5`.
 
-### Cows
-| Model | Look |
-| --- | --- |
-| `BA_CowP1` | Red pied cow with small horns |
-| `BA_CowP2` | Sturdy red and white cow |
-| `BA_CowP3` | Black and white Holstein |
-| `BA_CowP4` | Black bull with a chain and nose ring |
-| `BA_CowP5` | Brown fighting bull with long horns |
+Each `.fbx` has three versions of the model, and its `*Mesh.rsc` says up to which distance each one is used:
 
-Each `.fbx` has four versions of the model, and its `*Mesh.rsc` says up to which distance each one is used:
+| Version | Object in the `.fbx` | Large animals | Birds, foxes, rabbits and guinea pigs | `_transitionDistance` |
+| --- | --- | --- | --- | --- |
+| Ultra | `root` | 17,100 to 25,600 triangles | 3,800 to 5,000 triangles | 20 |
+| High | `root_high` | 4,800 to 7,600 | 1,200 to 1,500 | 45 |
+| Mid | `root_mid` | 1,300 to 1,800 | 800 to 900 | Any farther distance |
 
-| Version | Object in the `.fbx` | Triangles | `_transitionDistance` |
-| --- | --- | --- | --- |
-| Ultra | `root` | About 21,000 to 26,000 | 20 |
-| High | `root_high` | About 5,700 to 7,600 | 40 |
-| Mid | `root_mid` | About 1,700 to 1,800 | 65 |
-| Low | `root_low` | About 900 to 1,000 | Any farther distance |
-
+- **Random models:** each model needs its own `MeshGroup` in the animal's template. `_randomIndex` picks a group. If several meshes share one group, the game only shows the first one.
+- **To remove a model:** delete its `MeshGroup` from the animal's files in `Template`. Keep the files of model 1, because all the models of a species share its animations.
 - **If the game slows down:** lower the `_transitionDistance` values.
-- **If the quality change does not work well:** copy the five files in `tools/cows_high_only` over the ones in `BetterAnimalsMod/Models`. All the cows will then use High at any distance.
-- **To remove a model:** delete its line from `Template/LivestockCow.rsc` and `Template/WildAnimalCow.rsc`. Keep the `BA_CowP1` files, because the five models share its animations.
-- **To change shapes, colors or spots:** edit the script and run `blender -b --python tools/generar_vacas.py -- --mod BetterAnimalsMod` from the project folder.
+- **To use a single quality:** leave only one entry in `_detailLevel`, with `_transitionDistance = 10000.0`.
+- **Size:** edit `_scale` in the `*Mesh.rsc` files. Use the same value for all the models of a species.
+- **Colors:** edit the `BA_*.png` files in `MaterialInstance`.
+- **Shapes or animations:** edit the scripts and run them from the project folder. They overwrite the models and textures.
+
+```
+blender -b --python tools/generar_animales.py -- --mod BetterAnimalsMod --solo Horse,Bear2
+blender -b --python tools/generar_vacas.py -- --mod BetterAnimalsMod
+```
+
+`--solo` limits the first script to some species or models. Add `--iconos` to draw the menu icons again.
 
 The new animations all use the same frames (24 fps):
 
@@ -99,22 +98,29 @@ The new animations all use the same frames (24 fps):
 | --- | --- |
 | Walk | 10 to 42 |
 | Idle0, look around | 50 to 130 |
-| Idle1, graze or peck | 140 to 220 |
-| Idle2, shake or flap | 230 to 310 |
+| Idle1, graze, sniff or peck | 140 to 220 |
+| Idle2, shake, look up or flap | 230 to 310 |
 
 The game moves an animal by the distance its `root` node travels during `Walk`. A model whose `root` stays still in that range will not move around the map. In the idle animations `root` must stay in place.
 
-### Going back to the vanilla cows and chickens
-To restore them in pastures, remove `Template/LivestockCow.rsc` and `Template/LivestockChicken.rsc`, along with their two lines in `farmAnimalsResources.rsc`.
+### Going back to the vanilla animals
+To restore vanilla cows, chickens or sheep in pastures, remove `Template/LivestockCow.rsc`, `Template/LivestockChicken.rsc` or `Template/LivestockSheep.rsc`, along with its line in `farmAnimalsResources.rsc`.
 
 ## Next Steps
-- Model and icon for rabbits.
-- Unique meats.
-- More variants for the other animals.
-- Sounds for horses, donkeys, pigs, ducks and turkeys.
+- Unique materials for each animal.
+- Sounds for the silent animals.
 - Special meals and workstations.
 
 ## Changelog
+### 0.5.0
+- Fixed the random models: the game only showed the first model of each animal.
+- Added 74 models for 15 animals. They replace all the previous models except the cows.
+- Added llamas and guinea pigs as livestock, with icons and names.
+- Added wild herds of bears, bison, foxes and wolves.
+- Sheep now use the new models, in pastures and in wild herds.
+- All the animals have three quality levels. The Low level of the cows was removed.
+- Replaced the old model script with `generar_animales.py`.
+
 ### 0.3.0
 - Added five cow models, chosen at random for each cow in pastures and wild herds. They replace the previous cow model.
 - Added four quality levels to the cows, chosen by distance.

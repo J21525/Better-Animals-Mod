@@ -5,7 +5,7 @@ PackageFile farmAnimals
 	String _description = "New livestock and wild herds: goats, pigs, donkeys, horses, ducks, turkeys and more.";
 	String _icon = "icon.png";
 	String _preview = "preview.jpg";
-	int _userVersion = 4;
+	int _userVersion = 5;
 
 	// all files in resource directory
 	String _includeList

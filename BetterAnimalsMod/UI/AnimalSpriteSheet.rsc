@@ -29,6 +29,12 @@ SpriteSheet resource
 		{ String _name = "Horses";	String _source = "UI/Sprite/Horses.png"; }
 		{ String _name = "HorsesSmall";	String _source = "UI/Sprite/HorsesSmall.png"; }
 		{ String _name = "Horse";	String _source = "UI/Sprite/Horse.png"; }
+		{ String _name = "Llamas";	String _source = "UI/Sprite/Llamas.png"; }
+		{ String _name = "LlamasSmall";	String _source = "UI/Sprite/LlamasSmall.png"; }
+		{ String _name = "Llama";	String _source = "UI/Sprite/Llama.png"; }
+		{ String _name = "GuineaPigs";	String _source = "UI/Sprite/GuineaPigs.png"; }
+		{ String _name = "GuineaPigsSmall";	String _source = "UI/Sprite/GuineaPigsSmall.png"; }
+		{ String _name = "GuineaPig";	String _source = "UI/Sprite/GuineaPig.png"; }
 		{ String _name = "DuckEgg";	String _source = "UI/Sprite/DuckEgg.png"; }
 		{ String _name = "DuckEggSmall";	String _source = "UI/Sprite/DuckEggSmall.png"; }
 		{ String _name = "TurkeyEgg";	String _source = "UI/Sprite/TurkeyEgg.png"; }

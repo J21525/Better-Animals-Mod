@@ -66,16 +66,24 @@ AnimalDescription animal
 
 ModelDescription model
 {
+	// one group per variant: _randomIndex picks a group, not a mesh inside a group
 	MeshGroup _meshes
 	[
 		{
 			AnimationGroup _animations = "Models\DonkeyAnims.rsc";
-			GraphicsMesh _mesh
-			[
-				"Models\BA_Donkey1Mesh.rsc"
-				"Models\BA_Donkey2Mesh.rsc"
-				"Models\BA_Donkey3Mesh.rsc"
-			]
+			GraphicsMesh _mesh [ "Models\BA_Donkey1Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\DonkeyAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Donkey2Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\DonkeyAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Donkey3Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\DonkeyAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Donkey4Mesh.rsc" ]
 		}
 	]
 

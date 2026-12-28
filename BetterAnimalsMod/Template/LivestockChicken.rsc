@@ -66,20 +66,46 @@ AnimalDescription animal
 
 ModelDescription model
 {
+	// one group per variant: _randomIndex picks a group, not a mesh inside a group
 	MeshGroup _meshes
 	[
-		{ 
+		{
 			AnimationGroup _animations = "Models\ChickenAnims.rsc";
-			GraphicsMesh _mesh 
-			[ 
-				"Models\ChickenMesh.rsc" 
-			] 
+			GraphicsMesh _mesh [ "Models\BA_Chicken1Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\ChickenAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Chicken2Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\ChickenAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Chicken3Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\ChickenAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Chicken4Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\ChickenAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Chicken5Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\ChickenAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Chicken6Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\ChickenAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Chicken7Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\ChickenAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Chicken8Mesh.rsc" ]
 		}
 	]
 
 	int _displayIndex = 0;
-	int _subIndex = 0;	
-	bool _randomIndex = false;
+	int _subIndex = 0;
+	bool _randomIndex = true;
 }
 
 LivestockDescription livestock 

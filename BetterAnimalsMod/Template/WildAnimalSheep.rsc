@@ -20,20 +20,38 @@ WildAnimalDescription wildanimal
 
 ModelDescription model
 {
+	// one group per variant: _randomIndex picks a group, not a mesh inside a group
 	MeshGroup _meshes
 	[
-		{ 
-			AnimationGroup _animations = "Models\Animals\Sheep\SheepAnims.rsc";
-			GraphicsMesh _mesh 
-			[ 
-				"Models\Animals\Sheep\SheepMesh.rsc" 
-			] 
+		{
+			AnimationGroup _animations = "Models\SheepAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Sheep1Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\SheepAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Sheep2Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\SheepAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Sheep3Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\SheepAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Sheep4Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\SheepAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Sheep5Mesh.rsc" ]
+		}
+		{
+			AnimationGroup _animations = "Models\SheepAnims.rsc";
+			GraphicsMesh _mesh [ "Models\BA_Sheep6Mesh.rsc" ]
 		}
 	]
 
 	int _displayIndex = 0;
-	int _subIndex = 0;	
-	bool _randomIndex = false;
+	int _subIndex = 0;
+	bool _randomIndex = true;
 }
 
 
@@ -60,7 +78,7 @@ AnimalDescription animal
 
 CharacterDescription character
 {
-	float _headingOffset = 180.0;
+	float _headingOffset = 90.0;
 	float _turnFilter = 0.97;
 	float _defaultAnimationBlendTime = 0.33;
 	float _minHeight = -1.2;
