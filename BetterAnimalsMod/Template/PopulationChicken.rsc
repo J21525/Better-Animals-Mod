@@ -20,8 +20,8 @@ PopulationDescription population
 	int _largeCellSize = 64;
 
 	// pathing info
-	PathBits _allowedPathing = Fast | Faster | Normal | Obstacle;
-	PathBits _disallowedPathing = Immovable | Unusable | Occasional;
+	PathBits _allowedPathing = Fast | Faster | Normal;
+	PathBits _disallowedPathing = Immovable | Unusable | Occasional | Obstacle;
 	bool _disallowZoneEntities = true;
 
 	// population
@@ -51,8 +51,8 @@ ComponentDescription chickenHerd
 HerdDescription herd
 {
 	ComponentDescription _animalType = "Template\WildAnimalChicken.rsc";
-	int _maxAnimals = 8;
-	int _minAnimals = 4;
+	int _maxAnimals = 5;
+	int _minAnimals = 3;
 	float _timeInAreaMonths = 1.0;
 	float _timeInAreaTolerance = 0.75;
 	int _grazeAreaSize = 8;

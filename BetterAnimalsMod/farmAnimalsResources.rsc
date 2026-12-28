@@ -14,6 +14,7 @@ ExternalList resource
 		"Template/LivestockCow.rsc",
 		"Template/LivestockChicken.rsc",
 		"Template/LivestockSheep.rsc",
+		"Template/PopulationDeer.rsc",
 		"Template/PopulationPig.rsc",
 		"Template/PopulationHorse.rsc",
 		"Template/PopulationCow.rsc",

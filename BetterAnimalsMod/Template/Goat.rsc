@@ -35,7 +35,8 @@ ValueDescription value
 CharacterDescription character
 {
 	float _headingOffset = 90.0;
-	float _turnFilter = 0.95;
+	float _turnFilter = 0.97;
+	float _defaultAnimationBlendTime = 0.7;
 }
 
 SelectDescription select

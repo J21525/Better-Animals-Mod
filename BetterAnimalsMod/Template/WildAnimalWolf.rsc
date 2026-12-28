@@ -64,13 +64,13 @@ AnimalDescription animal
 	float _offsprintTermTolerance = 0.0;
 	
 	bool _randomIdleHeading = true;	
-	float _idleTime = 6.0;
+	float _idleTime = 10.0;
 }
 
 CharacterDescription character
 {
 	float _headingOffset = 90.0;
 	float _turnFilter = 0.97;
-	float _defaultAnimationBlendTime = 0.33;
+	float _defaultAnimationBlendTime = 0.7;
 	float _minHeight = -1.2;
 }

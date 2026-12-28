@@ -51,7 +51,7 @@ ComponentDescription bearHerd
 HerdDescription herd
 {
 	ComponentDescription _animalType = "Template\WildAnimalBear.rsc";
-	int _maxAnimals = 2;
+	int _maxAnimals = 1;
 	int _minAnimals = 1;
 	float _timeInAreaMonths = 1.5;
 	float _timeInAreaTolerance = 0.75;

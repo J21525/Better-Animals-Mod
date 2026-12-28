@@ -51,7 +51,7 @@ ComponentDescription foxHerd
 HerdDescription herd
 {
 	ComponentDescription _animalType = "Template\WildAnimalFox.rsc";
-	int _maxAnimals = 3;
+	int _maxAnimals = 2;
 	int _minAnimals = 1;
 	float _timeInAreaMonths = 0.5;
 	float _timeInAreaTolerance = 0.75;

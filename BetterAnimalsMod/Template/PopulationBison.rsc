@@ -51,8 +51,8 @@ ComponentDescription bisonHerd
 HerdDescription herd
 {
 	ComponentDescription _animalType = "Template\WildAnimalBison.rsc";
-	int _maxAnimals = 10;
-	int _minAnimals = 5;
+	int _maxAnimals = 6;
+	int _minAnimals = 3;
 	float _timeInAreaMonths = 1.5;
 	float _timeInAreaTolerance = 0.75;
 	int _grazeAreaSize = 8;

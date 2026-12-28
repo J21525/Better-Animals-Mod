@@ -3,7 +3,7 @@
 Genera los animales de Better Animals (todos menos las vacas) dentro de la carpeta
 del mod: un FBX por variante con los niveles Ultra, High y Mid, y sus texturas.
 
-Uso, desde la carpeta del proyecto (necesita generar_vacas.py al lado):
+Uso, desde la carpeta del proyecto (necesita generar_vacas.py y animaciones.py al lado):
     blender -b --python tools/generar_animales.py -- --mod BetterAnimalsMod
 
 Opciones:
@@ -22,9 +22,9 @@ import sys
 
 import bpy
 import numpy as np
-from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import animaciones
 import generar_vacas as gv
 from generar_vacas import catmull, loft, noise, fbm, step, segment_distance
 
@@ -173,6 +173,29 @@ def add_horns(geo, cfg, mark, d):
         hx, hy, hz = mark["horn"]
         loft(geo, "horn", [(hx + x, sign * (hy + y), hz + z, r, r * .85) for x, y, z, r in path],
              [{"Head": 1.0}], SIDES[d], STEPS[d], ref=(0.1, 1, 0.1))
+
+
+def add_antlers(geo, cfg, mark, d):
+    """
+    Cuerna con ramas. cfg["antlers"] = dict(beam=[(x, y, z, r)…], tines=[(t, (dx, dy, dz), largo)…]).
+    «t» es el punto de la vara principal (0 base, 1 punta) del que sale cada rama.
+    """
+    a = cfg.get("antlers")
+    if not a:
+        return
+    beam = np.array(a["beam"], float)
+    at = np.linspace(0, 1, len(beam))
+    keep = beam if d else beam[[0, len(beam) // 2, -1]]
+    for sign in (1, -1):
+        side, base = np.array((1, sign, 1)), np.array(mark["horn"])
+        point = lambda t: np.array([np.interp(t, at, beam[:, c]) for c in range(4)])
+        loft(geo, "horn", [(*((base + b[:3]) * side), b[3], b[3] * .9) for b in keep], [{"Head": 1.0}], (4, 5, 7, 10)[d], (1, 1, 2, 3)[d], ref=(1, .1, .1))
+        for t, way, size in a["tines"]:
+            root, way = point(t), np.array(way, float)
+            way /= np.linalg.norm(way)
+            r = root[3] * .72
+            path = [(root[:3] + way * size * f + np.array((0, 0, .22 * size * f * f)), r * k) for f, k in ((0, 1), (.5, .72), (1, .16))]
+            loft(geo, "horn", [(*((base + q) * side), w, w) for q, w in (path if d else path[::2])], [{"Head": 1.0}], (3, 4, 6, 8)[d], (1, 1, 1, 2)[d], ref=(1, .1, .1))
 
 
 def curl(turns=1.15, radius=0.11, thick=0.040, out=0.13, count=10):
@@ -432,6 +455,7 @@ def build_level(cfg, cage, mark, level):
     else:
         add_ears(geo, cfg, mark, d)
         add_horns(geo, cfg, mark, d)
+        add_antlers(geo, cfg, mark, d)
         add_tail(geo, cfg, mark, d)
         add_feet(geo, cfg, d)
         add_hair(geo, cfg, mark, cage, d)
@@ -636,7 +660,7 @@ def paint(cfg, mark, pos, nrm, occ, part, st):
 
 
 # ============================================================================
-# Esqueleto y animación
+# Esqueleto (el movimiento está en animaciones.py)
 # ============================================================================
 
 def skeleton(cfg, cage, mark):
@@ -687,88 +711,6 @@ def reach(bones, tip, body):
     return best[1]
 
 
-def pose_at(frame, cfg, graze):
-    walk, idles = gv.WALK, gv.IDLES
-    hold, sin, tau = gv.hold, math.sin, 2 * math.pi
-    kind, dip = cfg["kind"], cfg.get("dip", 4.5)
-    if walk[0] <= frame <= walk[1]:
-        t = (frame - walk[0]) / (walk[1] - walk[0])
-        pose, nod, wave = {}, sin(2 * tau * t), sin(tau * t)
-        swing = cfg.get("swing", 17)
-        if cfg.get("gait") == "hop":       # conejo: las patas traseras empujan a la vez
-            jump = max(0.0, sin(tau * t))
-            for side, lag in (("L", 0.0), ("R", .05)):
-                p, f = tau * (t + lag), tau * (t + .42 + 2 * lag)
-                pose["BackUp" + side] = (swing * math.cos(p), 0, 0)
-                pose["BackLow" + side] = (30 * max(0.0, sin(p)), 0, 0)
-                pose["FrontUp" + side] = (.8 * swing * math.cos(f), 0, 0)
-                pose["FrontLow" + side] = (30 * max(0.0, sin(f)), 0, 0)
-            pose.update(Body=(-7 * jump + 4 * max(0.0, -wave), 0, 0), Neck=(4 * jump, 0, 0), Head=(3 * jump, 0, 0), lift=jump)
-            return pose
-        steps = (("BackL", 0.0), ("BackR", .5)) if kind == "bird" else (("BackL", 0.0), ("FrontL", .25), ("BackR", .5), ("FrontR", .75))
-        for name, phase in steps:
-            p = ((t + phase) % 1.0) * tau
-            bend = 42 if kind == "bird" else 28 if name.startswith("Back") else 36
-            pose[f"{name[:-1]}Up{name[-1]}"] = (swing * math.cos(p), 0, 0)
-            pose[f"{name[:-1]}Low{name[-1]}"] = (bend * max(0.0, sin(p)), 0, 0)
-        if kind == "bird":
-            pose.update(Body=(0, 0, 3.5 * wave), Neck=(9 * nod, 0, 0), Head=(-9 * nod, 0, 0), Tail=(0, 4 * wave, 0))
-        else:
-            pose.update(Body=(.5 * nod, 0, 1.0 * wave), Neck=(2 * nod, 0, 0), Neck2=(1.5 * nod, 0, 0), Head=(-2 * nod, 0, 0), Tail=(0, 8 * wave, 0))
-        return pose
-    for anim, (start, end) in enumerate(idles):
-        if not start <= frame <= end:
-            continue
-        t = (frame - start) / (end - start)
-        wave = sin(tau * t)
-        if anim == 0:                      # mirar a los lados
-            look = hold(t, .08, .2, .36, .46) - hold(t, .52, .64, .8, .92)
-            k = 1.3 if kind == "bird" else 1
-            return dict(Neck=(0, 10 * look, 0), Neck2=(0, 12 * look, 0), Head=(0, 14 * look * k, 0), Tail=(0, 10 * sin(2 * tau * t), 0))
-        if anim == 1:                      # pastar, olfatear o picotear
-            down = hold(t, .05, .28, .75, .95)
-            peck = .5 - .5 * math.cos(6 * tau * t) if kind == "bird" else 1.0
-            k = down * (1 if kind != "bird" else .78 + .22 * peck)
-            chew = 3 * down * sin(6 * tau * t) if kind != "bird" else 0
-            return dict(Body=(dip * down, 0, 0), Neck=(graze[0] * k, 0, 0), Neck2=(graze[1] * k, 0, 0),
-                        Head=(graze[2] * k + chew, 4 * down * sin(2 * tau * t), 0), Tail=(0, 8 * wave, 0))
-        if kind == "bird":                 # aletear
-            flap = hold(t, .15, .25, .6, .7) * (.5 - .5 * math.cos(8 * tau * t))
-            return dict(WingL=(0, 0, 62 * flap), WingR=(0, 0, -62 * flap), Neck=(-8 * hold(t, .12, .25, .6, .72), 0, 0),
-                        Tail=(0, 9 * hold(t, .65, .72, .85, .95) * sin(8 * tau * t), 0))
-        if cfg.get("alert"):               # depredadores y conejos: levantar la cabeza y alertar
-            up = hold(t, .1, .25, .7, .85)
-            return dict(Neck=(-14 * up, 0, 0), Neck2=(-10 * up, 0, 0), Head=(12 * up, 9 * up * sin(2 * tau * t), 0), Tail=(0, 14 * up * sin(4 * tau * t), 0))
-        shake = hold(t, .1, .2, .35, .45)  # sacudir la cabeza y espantar moscas
-        return dict(Neck=(-3 * shake, 0, 0), Neck2=(-3 * shake, 0, 0), Head=(0, 0, 14 * shake * sin(8 * tau * t)),
-                    Tail=(0, 24 * hold(t, .45, .55, .85, .95) * sin(6 * tau * t), 0))
-    return {}
-
-
-def animate(rig, cfg, graze):
-    # Banished mueve al animal según lo que avanza «root» durante Walk.
-    bones = rig.data.bones
-    hip = bones["BackUpL" if cfg["kind"] == "bird" else "FrontUpL"].head_local.z
-    distance = 4 * hip * math.sin(math.radians(cfg.get("swing", 17))) * cfg.get("stride", 1.0)
-    rest = {b.name: b.matrix_local.to_3x3() for b in bones}
-    for bone in rig.pose.bones:
-        bone.rotation_mode = "QUATERNION"
-    for frame in range(gv.LAST_FRAME + 1):
-        walking = gv.WALK[0] - 4 <= frame <= gv.WALK[1] + 4
-        rig.location.x = distance * (frame - gv.WALK[0]) / (gv.WALK[1] - gv.WALK[0]) if walking else 0.0
-        rig.keyframe_insert("location", frame=frame)
-        pose = pose_at(frame, cfg, graze)
-        for bone in rig.pose.bones:
-            pitch, yaw, roll = (math.radians(a) for a in pose.get(bone.name, (0, 0, 0)))
-            turn = Matrix.Rotation(yaw, 3, "Z") @ Matrix.Rotation(pitch, 3, "Y") @ Matrix.Rotation(roll, 3, "X")
-            base = rest[bone.name]
-            bone.rotation_quaternion = (base.inverted() @ turn @ base).to_quaternion()
-            bone.keyframe_insert("rotation_quaternion", frame=frame)
-            if bone.name == "RootBone" and cfg.get("gait") == "hop":
-                bone.location = base.inverted() @ Vector((0, 0, .35 * hip * pose.get("lift", 0)))
-                bone.keyframe_insert("location", frame=frame)
-
-
 # ============================================================================
 # Archivos
 # ============================================================================
@@ -804,7 +746,7 @@ def make_textures(name, cfg, geo, mark, folder, size):
     st[:, 1] = np.where(body, st[:, 1], np.clip((st[:, 1] - .1) / .8, 0, 1))
     color = np.zeros((size, size, 3), np.float32)
     color[mask] = paint(cfg, mark, pos[mask].astype(float), nrm[mask].astype(float), occ[mask], part[mask], st)
-    image = gv.save_png(name, os.path.join(folder, name + ".png"), gv.dilate(color, mask, 8))
+    image = gv.save_png(name, os.path.join(folder, name + ".png"), gv.dilate(gv.grade(color), mask, 8))
     k = size // 256
     grey = gv.dilate(np.where(mask[..., None], np.repeat(occ[..., None], 3, 2), 0), mask, 8)
     grey[grey[..., 0] == 0] = 1
@@ -826,7 +768,10 @@ def generate(species, index, cfg, bones, tip, mod, icons):
         body, rig = gv.make_objects(f"{name}_{level}", geo, material, bones)
         pairs[body.name] = root
         rig.name = rig.data.name = root
-        animate(rig, cfg, graze)
+        if objects:
+            animaciones.share(rig, action)
+        else:
+            action = animaciones.animate(rig, species, graze, cfg.get("dip", 4.5))
         objects += [body, rig]
         count.append(len(geo.f))
     bpy.context.scene.frame_set(0)

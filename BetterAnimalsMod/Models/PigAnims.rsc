@@ -6,7 +6,7 @@ AnimationGroup resource
 			String _meshName = "Models\BA_Pig1Mesh.rsc"; String _sourceName = "Models\BA_Pig1.fbx";
 			String _name = "Walk";
 			int _startFrame = 10;
-			int _endFrame = 42;
+			int _endFrame = 52;
 			float _rate = 15.0;
 			bool _looping = true;
 			bool _instanced = true;
@@ -15,8 +15,8 @@ AnimationGroup resource
 		{
 			String _meshName = "Models\BA_Pig1Mesh.rsc"; String _sourceName = "Models\BA_Pig1.fbx";
 			String _name = "Idle0";
-			int _startFrame = 50;
-			int _endFrame = 130;
+			int _startFrame = 120;
+			int _endFrame = 336;
 			float _rate = 15.0;
 			bool _looping = true;
 			bool _instanced = true;
@@ -25,8 +25,8 @@ AnimationGroup resource
 		{
 			String _meshName = "Models\BA_Pig1Mesh.rsc"; String _sourceName = "Models\BA_Pig1.fbx";
 			String _name = "Idle1";
-			int _startFrame = 140;
-			int _endFrame = 220;
+			int _startFrame = 350;
+			int _endFrame = 590;
 			float _rate = 15.0;
 			bool _looping = true;
 			bool _instanced = true;
@@ -35,8 +35,8 @@ AnimationGroup resource
 		{
 			String _meshName = "Models\BA_Pig1Mesh.rsc"; String _sourceName = "Models\BA_Pig1.fbx";
 			String _name = "Idle2";
-			int _startFrame = 230;
-			int _endFrame = 310;
+			int _startFrame = 604;
+			int _endFrame = 820;
 			float _rate = 15.0;
 			bool _looping = true;
 			bool _instanced = true;

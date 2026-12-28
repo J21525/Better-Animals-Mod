@@ -14,12 +14,9 @@ Opciones (después de «--»):
     --mod CARPETA        escribir directamente en BetterAnimalsMod: un FBX por modelo
                          con Ultra, High y Mid dentro (los usa _detailLevel) y sus texturas
 
-También se puede abrir en la pestaña Scripting de Blender y pulsar «Run Script»;
-en ese caso se vacía la escena abierta, así que hazlo en un archivo nuevo.
-
 Convenciones del mod: 1 unidad = 1 m, Z arriba en Blender (Y arriba en el FBX),
-el animal mira a +X y pisa en Z = 0. El armature se llama «root». Animaciones a
-24 fps: Walk 10-42, Idle0 50-130, Idle1 140-220 (pastar), Idle2 230-310.
+el animal mira a +X y pisa en Z = 0. El armature se llama «root». El movimiento está
+en animaciones.py, que debe estar al lado de este archivo.
 """
 
 import argparse
@@ -30,8 +27,11 @@ import sys
 
 import bpy
 import numpy as np
-from mathutils import Matrix, Vector
+from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import animaciones
 
 TEX = 1024               # lado de la textura de color
 AO_TEX = 256             # lado de la textura de oclusión ambiental
@@ -995,6 +995,22 @@ def paint(cfg, mark, pos, nrm, occ, part, st):
     return np.clip(out * shade[:, None], 0, 1)
 
 
+def grade(color, top=.60, keep=.68, tint=(1.03, 1.0, .93)):
+    """
+    Acerca los colores a los del ciervo y el terreno del juego: baja sobre todo los claros,
+    quita algo de saturación y tira un poco a ocre. Con top más alto queda más luminoso.
+    """
+    light = (color @ np.array((.299, .587, .114), np.float32))[..., None]
+    soft = top * (1 - np.exp(-light / top))
+    color = (light + (color - light) * keep) * soft / np.maximum(light, 1e-4)
+    color = np.clip(color * np.array(tint, np.float32), 0, 1)
+    # Los blancos y cremas quedan como lana o pelo sucio, no como el papel.
+    light = (color @ np.array((.299, .587, .114), np.float32))[..., None]
+    pale = np.clip((light - .20) / .25, 0, 1)
+    color = color * np.where(light > .30, .30 + (light - .30) * .60, light) / np.maximum(light, 1e-4)
+    return np.clip(color * (1 + pale * np.array((.06, 0, -.15), np.float32)), 0, 1)
+
+
 def save_png(name, path, rgb):
     size = rgb.shape[0]
     image = bpy.data.images.new(name, size, size, alpha=True)
@@ -1019,7 +1035,7 @@ def make_textures(name, cfg, geo, mark, folder):
     st[:, 1] = np.clip((st[:, 1] - 0.1) / 0.8, 0, 1)
     color = np.zeros((TEX, TEX, 3), np.float32)
     color[mask] = paint(cfg, mark, pos[mask].astype(float), nrm[mask].astype(float), occ[mask], part[mask], st)
-    image = save_png(name, os.path.join(folder, name + ".png"), dilate(color, mask, 10))
+    image = save_png(name, os.path.join(folder, name + ".png"), dilate(grade(color), mask, 10))
     k = TEX // AO_TEX
     grey = np.repeat(occ[..., None], 3, 2)
     grey = dilate(np.where(mask[..., None], grey, 0), mask, 10)
@@ -1033,9 +1049,7 @@ def make_textures(name, cfg, geo, mark, folder):
 # Esqueleto y animación (mismos huesos y fotogramas que el resto del mod)
 # ============================================================================
 
-FPS, LAST_FRAME = 24, 320
-WALK, IDLES = (10, 42), ((50, 130), (140, 220), (230, 310))
-SWING = 17               # grados que oscila cada pata a cada lado
+FPS, LAST_FRAME = animaciones.FPS, animaciones.LAST_FRAME
 
 
 def shared_skeleton():
@@ -1069,65 +1083,6 @@ def skeleton(cfg, cage, mark):
             bones[f"{prefix}Up{side}"] = (hip, knee, "RootBone")
             bones[f"{prefix}Low{side}"] = (knee, (foot[0], sign * foot[1], 0.0), f"{prefix}Up{side}")
     return bones
-
-
-def hold(t, start, full, release, end):
-    smooth = lambda x: (lambda c: c * c * (3 - 2 * c))(min(max(x, 0.0), 1.0))
-    return smooth((t - start) / (full - start)) * (1 - smooth((t - release) / (end - release)))
-
-
-def pose_at(frame, graze):
-    """{hueso: (cabeceo, giro, balanceo)} en grados. Cabeceo positivo: morro abajo o pata atrás."""
-    if WALK[0] <= frame <= WALK[1]:
-        t = (frame - WALK[0]) / (WALK[1] - WALK[0])
-        pose, nod, wave = {}, math.sin(4 * math.pi * t), math.sin(2 * math.pi * t)
-        for name, phase in (("BackL", 0.0), ("FrontL", 0.25), ("BackR", 0.5), ("FrontR", 0.75)):
-            p = ((t + phase) % 1.0) * 2 * math.pi
-            bend = 26 if name.startswith("Back") else 38
-            pose[f"{name[:-1]}Up{name[-1]}"] = (SWING * math.cos(p), 0, 0)
-            pose[f"{name[:-1]}Low{name[-1]}"] = (bend * max(0.0, math.sin(p)), 0, 0)
-        pose.update(Body=(0.5 * nod, 0, 1.0 * wave), Neck=(2 * nod, 0, 0), Neck2=(1.5 * nod, 0, 0),
-                    Head=(-2 * nod, 0, 0), Tail=(0, 0, 8 * wave))
-        return pose
-    for anim, (start, end) in enumerate(IDLES):
-        if not start <= frame <= end:
-            continue
-        t = (frame - start) / (end - start)
-        wave = math.sin(2 * math.pi * t)
-        if anim == 0:        # mirar a los lados
-            look = hold(t, 0.08, 0.2, 0.36, 0.46) - hold(t, 0.52, 0.64, 0.8, 0.92)
-            return dict(Neck=(0, 10 * look, 0), Neck2=(0, 12 * look, 0), Head=(0, 14 * look, 0),
-                        Tail=(0, 0, 14 * math.sin(4 * math.pi * t)))
-        if anim == 1:        # pastar
-            down = hold(t, 0.05, 0.28, 0.75, 0.95)
-            chew = down * math.sin(12 * math.pi * t)
-            return dict(Neck=(graze[0] * down, 0, 0), Neck2=(graze[1] * down, 0, 0),
-                        Body=(4.5 * down, 0, 0), Head=(graze[2] * down + 3 * chew, 4 * down * math.sin(4 * math.pi * t), 0),
-                        Tail=(0, 0, 10 * wave))
-        shake = hold(t, 0.1, 0.2, 0.35, 0.45)     # sacudir la cabeza y espantar moscas
-        return dict(Neck=(-3 * shake, 0, 0), Neck2=(-3 * shake, 0, 0), Head=(0, 0, 14 * shake * math.sin(16 * math.pi * t)),
-                    Tail=(0, 0, 28 * hold(t, 0.45, 0.55, 0.85, 0.95) * math.sin(12 * math.pi * t)))
-    return {}
-
-
-def animate(rig, graze):
-    # Banished mueve al animal según lo que avanza «root» durante Walk.
-    hip = rig.data.bones["FrontUpL"].head_local.z
-    distance = 4 * hip * math.sin(math.radians(SWING))
-    rest = {b.name: b.matrix_local.to_3x3() for b in rig.data.bones}
-    for bone in rig.pose.bones:
-        bone.rotation_mode = "QUATERNION"
-    for frame in range(LAST_FRAME + 1):
-        walking = WALK[0] - 4 <= frame <= WALK[1] + 4
-        rig.location.x = distance * (frame - WALK[0]) / (WALK[1] - WALK[0]) if walking else 0.0
-        rig.keyframe_insert("location", frame=frame)
-        pose = pose_at(frame, graze)
-        for bone in rig.pose.bones:
-            pitch, yaw, roll = (math.radians(a) for a in pose.get(bone.name, (0, 0, 0)))
-            turn = Matrix.Rotation(yaw, 3, "Z") @ Matrix.Rotation(pitch, 3, "Y") @ Matrix.Rotation(roll, 3, "X")
-            base = rest[bone.name]
-            bone.rotation_quaternion = (base.inverted() @ turn @ base).to_quaternion()
-            bone.keyframe_insert("rotation_quaternion", frame=frame)
 
 
 # ============================================================================
@@ -1219,7 +1174,7 @@ def generate(key, folder, levels):
     for level in levels:
         geo = build_level(cfg, cage, mark, level)
         body, rig = make_objects(f"{name}_{level}", geo, material, bones)
-        animate(rig, cfg["graze"])
+        animaciones.animate(rig, "Cow", cfg["graze"])
         bpy.context.scene.frame_set(0)
         export_fbx(os.path.join(folder, f"{name}_{level}.fbx"), (body, rig))
         report[level] = triangles(geo)
@@ -1230,6 +1185,7 @@ def generate(key, folder, levels):
         rig.location.x = 0
         for bone in rig.pose.bones:
             bone.rotation_quaternion = (1, 0, 0, 0)
+            bone.location = (0, 0, 0)
     return report
 
 
@@ -1331,7 +1287,10 @@ def generate_game(key, mod, bones):
         pairs[body.name] = root
         rig.name = rig.data.name = root
         # Todos los niveles llevan la misma animación: el motor busca los huesos por nombre.
-        animate(rig, GAME_GRAZE)
+        if objects:
+            animaciones.share(rig, action)
+        else:
+            action = animaciones.animate(rig, "Cow", GAME_GRAZE)
         objects += [body, rig]
     bpy.context.scene.frame_set(0)
     path = os.path.join(mod, "Models", name + ".fbx")
