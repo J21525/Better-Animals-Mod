@@ -995,20 +995,50 @@ def paint(cfg, mark, pos, nrm, occ, part, st):
     return np.clip(out * shade[:, None], 0, 1)
 
 
-def grade(color, top=.60, keep=.68, tint=(1.03, 1.0, .93)):
+def grade(color, top=.72, keep=.74, tint=(1.03, 1.0, .94)):
     """
-    Acerca los colores a los del ciervo y el terreno del juego: baja sobre todo los claros,
-    quita algo de saturación y tira un poco a ocre. Con top más alto queda más luminoso.
+    Acerca los colores a los del terreno del juego: baja los claros, levanta un poco los
+    negros y quita algo de saturación. Con «top» más alto todo queda más luminoso.
     """
     light = (color @ np.array((.299, .587, .114), np.float32))[..., None]
-    soft = top * (1 - np.exp(-light / top))
-    color = (light + (color - light) * keep) * soft / np.maximum(light, 1e-4)
-    color = np.clip(color * np.array(tint, np.float32), 0, 1)
-    # Los blancos y cremas quedan como lana o pelo sucio, no como el papel.
-    light = (color @ np.array((.299, .587, .114), np.float32))[..., None]
-    pale = np.clip((light - .20) / .25, 0, 1)
-    color = color * np.where(light > .30, .30 + (light - .30) * .60, light) / np.maximum(light, 1e-4)
-    return np.clip(color * (1 + pale * np.array((.06, 0, -.15), np.float32)), 0, 1)
+    soft = .035 + .965 * top * (1 - np.exp(-light / top))
+    color = (light + (color - light) * keep) * soft / np.maximum(light, .03)
+    return np.clip(color * np.array(tint, np.float32), 0, 1)
+
+
+def coat_texture(color, pos, nrm, part, unit, style="short", amount=1.0):
+    """
+    Textura del pelaje sobre el color liso: mechones que siguen el cuerpo, hebras finas,
+    zonas desgastadas y un brillo suave en el lomo. style: short, long, wool o feather.
+    """
+    names = lambda *n: np.isin(part, [PARTS.index(p) for p in n])
+    legs = names("leg0", "leg1", "leg2", "leg3") if style != "feather" else np.zeros(len(pos), bool)
+    where = names("sideL", "sideR", "rump", "leg0", "leg1", "leg2", "leg3", "tail", "ear") | (names("udder") & (style != "short"))
+    q = pos / unit
+    q = q + .035 * np.stack([fbm(q, 5.0, 90 + i, 2) for i in range(3)], 1)      # ondula los mechones
+    unitary = lambda v: v / max(float(v.std()), 1e-6)
+    def strands(long, wide, seed):
+        flow = noise(q, (long, wide, wide), seed)
+        return unitary(np.where(legs, noise(q, (wide, wide, long), seed + 1), flow))
+    if style == "long":
+        tufts = .60 * strands(6, 20, 101) + .45 * strands(14, 46, 103) + .30 * strands(34, 130, 105)
+        depth = .150
+    elif style == "wool":
+        tufts = .55 * unitary(noise(q, 17.0, 101)) + .50 * unitary(noise(q, 38.0, 103)) + .25 * unitary(noise(q, 95.0, 105))
+        depth = .135
+    elif style == "feather":
+        tufts, depth = .7 * strands(16, 40, 101) + .4 * strands(40, 120, 103), .060
+    else:
+        tufts = .50 * strands(7, 22, 101) + .45 * strands(18, 62, 103) + .32 * strands(44, 170, 105)
+        depth = .105
+    worn = unitary(fbm(q, 2.6, 111, 3))
+    up = np.clip(nrm[:, 2], -1, 1)
+    sheen = np.exp(-((up - .72) / .24) ** 2) * (.13 if style == "short" else .07)
+    gain = 1 + depth * amount * np.clip(tufts, -2.4, 2.4) + .055 * worn + sheen + .05 * up
+    warm = np.array((1.0, .25, -.9)) * (.020 * np.clip(worn, -2, 2))[:, None]     # el sol aclara y dora por zonas
+    rich = color * gain[:, None] * (1 + warm)
+    tips = np.clip(tufts - .7, 0, 1.5)[:, None] * .022 * amount                   # puntas claras, visibles también en pelaje negro
+    return np.clip(np.where(where[:, None], rich + tips, color), 0, 1)
 
 
 def save_png(name, path, rgb):
@@ -1035,6 +1065,7 @@ def make_textures(name, cfg, geo, mark, folder):
     st[:, 1] = np.clip((st[:, 1] - 0.1) / 0.8, 0, 1)
     color = np.zeros((TEX, TEX, 3), np.float32)
     color[mask] = paint(cfg, mark, pos[mask].astype(float), nrm[mask].astype(float), occ[mask], part[mask], st)
+    color[mask] = coat_texture(color[mask], pos[mask].astype(float), nrm[mask].astype(float), part[mask], 1.0)
     image = save_png(name, os.path.join(folder, name + ".png"), dilate(grade(color), mask, 10))
     k = TEX // AO_TEX
     grey = np.repeat(occ[..., None], 3, 2)
@@ -1112,6 +1143,9 @@ def make_objects(name, geo, material, bones):
     mesh.materials.append(material)
     mesh.validate()
     mesh.update()
+    # Banished solo lee normales guardadas por esquina. Sin ellas el sol no ilumina el modelo.
+    smooth = vertex_normals(geo.v, geo.f)
+    mesh.normals_split_custom_set([tuple(smooth[loop.vertex_index]) for loop in mesh.loops])
     body = bpy.data.objects.new(name, mesh)
     rig = bpy.data.objects.new("root", bpy.data.armatures.new("root"))
     for obj in (body, rig):
@@ -1286,11 +1320,12 @@ def generate_game(key, mod, bones):
         body, rig = make_objects(f"{name}_{level}", triangulate(build_level(cfg, cage, mark, level)), material, bones)
         pairs[body.name] = root
         rig.name = rig.data.name = root
-        # Todos los niveles llevan la misma animación: el motor busca los huesos por nombre.
-        if objects:
-            animaciones.share(rig, action)
-        else:
-            action = animaciones.animate(rig, "Cow", GAME_GRAZE)
+        # Banished toma las animaciones del modelo 1; los demás solo llevan malla y esqueleto.
+        if key == "P1":
+            if objects:
+                animaciones.share(rig, action)
+            else:
+                action = animaciones.animate(rig, "Cow", GAME_GRAZE)
         objects += [body, rig]
     bpy.context.scene.frame_set(0)
     path = os.path.join(mod, "Models", name + ".fbx")

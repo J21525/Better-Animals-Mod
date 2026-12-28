@@ -578,12 +578,12 @@ def paint(cfg, mark, pos, nrm, occ, part, st):
     if cfg.get("wool"):
         near, name = cell(cfg.get("curl", 26), 4)
         wool = step(cfg["wool"][2] + 1 - b, 0, .8) * ~legs
-        out = out * (1 + wool * (.10 * (name - .5) + .20 * (.45 - near)))[:, None]
+        out = out * (1 + wool * (.16 * (name - .5) + .55 * (.42 - near)))[:, None]
     if bird:
         row, v = b * 1.8, t * 13
         v = v + .5 * (np.floor(row) % 2)
         e = np.sqrt(((1 - row % 1) * .9) ** 2 + ((v % 1 - .5) * 1.5) ** 2)
-        out = out * (1 - .16 * step(e, .55, .8) * (b < 11))[:, None]
+        out = out * (1 + (.09 * (1 - step(e, .1, .5)) - .30 * step(e, .55, .85)) * (b < 11))[:, None]
     out = out * (1 + grain * fur + .10 * broad)[:, None]
     hair = 1 + grain * 1.2 * noise(q, (160, 160, 22), 81)
 
@@ -646,7 +646,7 @@ def paint(cfg, mark, pos, nrm, occ, part, st):
         row, v = a * 9, np.cos(2 * math.pi * s) * 3.2
         v = v + .5 * (np.floor(row) % 2)
         e = np.sqrt((row % 1) ** 2 + ((v % 1 - .5) * 1.5) ** 2)
-        value = value * (1 - .22 * step(e, .6, .85))[:, None] * (1 + .10 * fur)[:, None]
+        value = value * (1 + .10 * (1 - step(e, .1, .5)) - .36 * step(e, .6, .88))[:, None] * (1 + .10 * fur)[:, None]
         put(is_("leg0", "leg1"), value)
         tail = stops(a, cfg["tail"].get("c", [(0, cfg["coat"])]))
         if "bars" in cfg["tail"]:
@@ -746,6 +746,8 @@ def make_textures(name, cfg, geo, mark, folder, size):
     st[:, 1] = np.where(body, st[:, 1], np.clip((st[:, 1] - .1) / .8, 0, 1))
     color = np.zeros((size, size, 3), np.float32)
     color[mask] = paint(cfg, mark, pos[mask].astype(float), nrm[mask].astype(float), occ[mask], part[mask], st)
+    style = "feather" if cfg["kind"] == "bird" else "wool" if cfg.get("wool") else "long" if cfg.get("grain", .1) >= .14 else "short"
+    color[mask] = gv.coat_texture(color[mask], pos[mask].astype(float), nrm[mask].astype(float), part[mask], cfg["body"][5][2] / .33, style, cfg.get("fur", 1.0))
     image = gv.save_png(name, os.path.join(folder, name + ".png"), gv.dilate(gv.grade(color), mask, 8))
     k = size // 256
     grey = gv.dilate(np.where(mask[..., None], np.repeat(occ[..., None], 3, 2), 0), mask, 8)
@@ -768,10 +770,12 @@ def generate(species, index, cfg, bones, tip, mod, icons):
         body, rig = gv.make_objects(f"{name}_{level}", geo, material, bones)
         pairs[body.name] = root
         rig.name = rig.data.name = root
-        if objects:
-            animaciones.share(rig, action)
-        else:
-            action = animaciones.animate(rig, species, graze, cfg.get("dip", 4.5))
+        # Banished toma las animaciones del modelo 1; los demás solo llevan malla y esqueleto.
+        if index == 1:
+            if objects:
+                animaciones.share(rig, action)
+            else:
+                action = animaciones.animate(rig, species, graze, cfg.get("dip", 4.5))
         objects += [body, rig]
         count.append(len(geo.f))
     bpy.context.scene.frame_set(0)

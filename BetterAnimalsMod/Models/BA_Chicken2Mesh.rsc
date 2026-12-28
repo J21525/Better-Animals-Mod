@@ -9,12 +9,12 @@ GraphicsMesh resource
 	DetailLevel _detailLevel
 	[
 		{
-			float _transitionDistance = 20.0;
+			float _transitionDistance = 35.0;
 			String _subObject = "root";
 			ImageBuffer _image = "Models\MaterialInstance\BA_Chicken2AO.rsc";
 		}
 		{
-			float _transitionDistance = 45.0;
+			float _transitionDistance = 80.0;
 			String _subObject = "root_high";
 			ImageBuffer _image = "Models\MaterialInstance\BA_Chicken2AO.rsc";
 		}

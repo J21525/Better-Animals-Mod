@@ -17,11 +17,11 @@ PopulationDescription population
 
 	// size of grid
 	int _cellSize = 8;
-	int _largeCellSize = 64;
+	int _largeCellSize = 192;
 
 	// pathing info
-	PathBits _allowedPathing = Fast | Faster | Normal;
-	PathBits _disallowedPathing = Immovable | Unusable | Occasional | Obstacle;
+	PathBits _allowedPathing = Normal | Obstacle;
+	PathBits _disallowedPathing = Immovable | Unusable | Occasional | Fast | Faster | Water | DeepWater | Bridge | Tunnel;
 	bool _disallowZoneEntities = true;
 
 	// population
@@ -53,7 +53,7 @@ HerdDescription herd
 	ComponentDescription _animalType = "Template\WildAnimalCow.rsc";
 	int _maxAnimals = 4;
 	int _minAnimals = 2;
-	float _timeInAreaMonths = 1.0;
+	float _timeInAreaMonths = 2.5;
 	float _timeInAreaTolerance = 0.75;
 	int _grazeAreaSize = 8;
 	float _reproduceTimeInMonths = 12.0;

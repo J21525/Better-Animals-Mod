@@ -2,12 +2,12 @@
 **Better Animals** is a mod for Banished. It adds a new range of animals, reworks some of the vanilla ones and gives more weight to hunting and trading.
 
 ## Version and Info
-Version 0.5.1
+Version 0.5.2
 
 - 17 animals with 84 models. Every animal in a pasture or in the wild gets one of its species' models at random. Models only differ in looks: products, prices, growth and behavior are the same for the whole species.
 - Each model has three quality levels, chosen by camera distance.
 - Each model has a walk and three idle animations, and every species moves in its own way. Animals keep breathing, shifting their weight and moving their tails while they rest, and their feet stay in place while they step.
-- Coats use muted colors, close to the terrain.
+- Fur, wool and feathers are painted in the textures, with muted colors close to the terrain.
 - New livestock: llamas and guinea pigs.
 - New wild herds: bears, bison, foxes and wolves.
 - Vanilla cows, chickens, sheep and deer use the new models.
@@ -37,18 +37,27 @@ Still based on Toolkit or vanilla content:
 | Turkeys | 4 | Chicken meat, turkey eggs |
 
 ### Wild herds
-| Herd | Models | Animals per herd | Before 0.5.1 | Products |
-| --- | --- | --- | --- | --- |
-| Bears | 2 | 1 | 1 to 2 | Venison, leather |
-| Bison | 4 | 3 to 6 | 5 to 10 | Beef, leather |
-| Chickens | 8 | 3 to 5 | 4 to 8 | Unchanged |
-| Cows | 5 | 2 to 4 | 3 to 6 | Unchanged |
-| Deer (vanilla) | 5 | 4 to 7 | 5 to 10 | Venison, leather |
-| Foxes | 3 | 1 to 2 | 1 to 3 | Leather |
-| Horses | 6 | 2 to 4 | 3 to 6 | Unchanged |
-| Pigs | 6 | 3 to 5 | 4 to 8 | Unchanged |
-| Sheep | 6 | 3 to 5 | 4 to 8 | Unchanged |
-| Wolves | 4 | 2 to 4 | 3 to 6 | Leather |
+| Herd | Models | Animals per herd | Herds on a small / medium / large map | Lives in | Products |
+| --- | --- | --- | --- | --- | --- |
+| Bears | 2 | 1 | 1 / 1 / 4 | Forest | Venison, leather |
+| Bison | 4 | 3 to 6 | 1 / 1 / 4 | Open land | Beef, leather |
+| Chickens | 8 | 3 to 5 | 1 / 4 / 4 | Open land | Unchanged |
+| Cows | 5 | 2 to 4 | 1 / 4 / 4 | Open land | Unchanged |
+| Deer (vanilla) | 5 | 4 to 7 | 9 / 16 / 36 | Forest | Venison, leather |
+| Foxes | 3 | 1 to 2 | 1 / 4 / 4 | Forest | Leather |
+| Horses | 6 | 2 to 4 | 1 / 4 / 4 | Open land | Unchanged |
+| Pigs | 6 | 3 to 5 | 1 / 4 / 4 | Forest | Unchanged |
+| Sheep | 6 | 3 to 5 | 1 / 4 / 4 | Open land | Unchanged |
+| Wolves | 4 | 2 to 4 | 1 / 1 / 4 | Forest | Leather |
+
+Every herd has a single species. Up to 0.5.1 there were 16, 36 or 64 herds of each species, so different herds ended up in the same place. Now there are at most 18, 43 or 72 herds in total. The Mod Kit has no setting that forbids two herds from crossing, so it can still happen from time to time.
+
+These settings are in the `Template/Population*.rsc` files:
+
+- `_largeCellSize`: the size of each herd's territory, in tiles. The number of herds is (map size / `_largeCellSize`)², without decimals inside the parentheses. Maps are 256, 384 or 512 tiles wide. A higher value gives fewer herds, farther apart. Do not use more than 256, or small maps will have none.
+- `_allowedPathing` and `_disallowedPathing`: where the herd can stop. `Obstacle` means trees and rocks. Herds never stop in areas with water, roads, buildings or fields.
+
+Herds are created with the map, so start a new game to see these changes.
 
 To change how many animals there are, edit `_minAnimals` and `_maxAnimals` in the `Template/Population*.rsc` files. To remove a whole herd, delete its line from `Game/StartCondition/StartConditions.rsc`.
 
@@ -81,8 +90,8 @@ Each `.fbx` has three versions of the model, and its `*Mesh.rsc` says up to whic
 
 | Version | Object in the `.fbx` | Large animals | Birds, foxes, rabbits and guinea pigs | `_transitionDistance` |
 | --- | --- | --- | --- | --- |
-| Ultra | `root` | 17,100 to 25,600 triangles | 3,800 to 5,000 triangles | 20 |
-| High | `root_high` | 4,800 to 7,600 | 1,200 to 1,500 | 45 |
+| Ultra | `root` | 17,100 to 25,600 triangles | 3,800 to 5,000 triangles | 35 |
+| High | `root_high` | 4,800 to 7,600 | 1,200 to 1,500 | 80 |
 | Mid | `root_mid` | 1,300 to 1,800 | 800 to 900 | Any farther distance |
 
 - **Random models:** each model needs its own `MeshGroup` in the animal's template. `_randomIndex` picks a group. If several meshes share one group, the game only shows the first one.
@@ -90,9 +99,10 @@ Each `.fbx` has three versions of the model, and its `*Mesh.rsc` says up to whic
 - **If the game slows down:** lower the `_transitionDistance` values.
 - **To use a single quality:** leave only one entry in `_detailLevel`, with `_transitionDistance = 10000.0`.
 - **Size:** edit `_scale` in the `*Mesh.rsc` files. Use the same value for all the models of a species.
-- **Colors:** edit the `BA_*.png` files in `MaterialInstance`. To make every animal lighter or darker, change `top` in the `grade` function of `generar_vacas.py` and run the scripts.
+- **Colors:** edit the `BA_*.png` files in `MaterialInstance`. To make every animal lighter or darker, change `top` in the `grade` function of `generar_vacas.py` and run the scripts. The fur, wool and feathers come from `coat_texture`, in the same file.
 - **Shapes:** edit `animales_datos.py` or `generar_vacas.py`.
 - **Animations:** edit the species in `PROFILES`, in `animaciones.py`. If you change `cycle` or `cycles`, set the last frame of `Walk` in its `*Anims.rsc` to 10 + `cycle` × `cycles`.
+- **Normals:** the game only reads normals stored per face corner (`ByPolygonVertex` in the `.fbx`). With any other kind the sun does not light the model and it looks flat and dark. The scripts already export them this way.
 - After editing the scripts, run them from the project folder. They overwrite the models and textures.
 
 ```
@@ -102,29 +112,29 @@ blender -b --python tools/generar_vacas.py -- --mod BetterAnimalsMod
 
 `--solo` limits the first script to some species or models. Add `--iconos` to draw the menu icons again.
 
-The idle animations use the same frames for every animal (24 fps): `Idle0`, look around, 120 to 336; `Idle1`, graze, sniff or peck, 350 to 590; `Idle2`, 604 to 820. The walk and `Idle2` depend on the species:
+The idle animations use the same frames for every animal (30 fps, the speed at which the game reads them): `Idle0`, look around, 150 to 630; `Idle1`, graze, sniff or peck, 660 to 1140; `Idle2`, 1170 to 1650. Each one lasts 16 seconds. They use `_instanced = false`, so every animal starts them from the first frame, standing. The walk and `Idle2` depend on the species:
 
 | Species | Walk frames | In `Idle2` it |
 | --- | --- | --- |
-| Bear | 10 to 64 | raises its head and sniffs |
-| Bison | 10 to 64 | rests a hind leg |
-| Chicken | 10 to 74 | flaps its wings |
-| Cow | 10 to 64 | shakes its head |
-| Deer | 10 to 56 | raises its head and listens |
-| Donkey | 10 to 58 | rests a hind leg |
-| Duck | 10 to 74 | flaps its wings |
-| Fox | 10 to 82 | raises its head and listens |
-| Goat | 10 to 52 | shakes its head |
-| GuineaPig | 10 to 70 | raises its head and sniffs |
-| Horse | 10 to 62 | rests a hind leg |
-| Llama | 10 to 60 | raises its head and listens |
-| Pig | 10 to 52 | shakes its head |
-| Rabbit | 10 to 82 | raises its head and sniffs |
-| Sheep | 10 to 54 | shakes its head |
-| Turkey | 10 to 90 | flaps its wings |
-| Wolf | 10 to 52 | raises its head and listens |
+| Bear | 10 to 78 | raises its head and sniffs |
+| Bison | 10 to 78 | rests a hind leg |
+| Chicken | 10 to 90 | flaps its wings |
+| Cow | 10 to 78 | shakes its head |
+| Deer | 10 to 68 | raises its head and listens |
+| Donkey | 10 to 70 | rests a hind leg |
+| Duck | 10 to 90 | flaps its wings |
+| Fox | 10 to 98 | raises its head and listens |
+| Goat | 10 to 62 | shakes its head |
+| GuineaPig | 10 to 86 | raises its head and sniffs |
+| Horse | 10 to 74 | rests a hind leg |
+| Llama | 10 to 72 | raises its head and listens |
+| Pig | 10 to 62 | shakes its head |
+| Rabbit | 10 to 98 | raises its head and sniffs |
+| Sheep | 10 to 66 | shakes its head |
+| Turkey | 10 to 110 | flaps its wings |
+| Wolf | 10 to 62 | raises its head and listens |
 
-`_defaultAnimationBlendTime` in each animal's template sets how slowly it changes from one animation to another. It is now 0.7 seconds.
+`_defaultAnimationBlendTime` in each animal's template sets how slowly it changes from one animation to another. It is now 1.2 seconds.
 
 The game moves an animal by the distance its `root` node travels during `Walk`. A model whose `root` stays still in that range will not move around the map. In the idle animations `root` must stay in place.
 
@@ -137,6 +147,14 @@ To restore the vanilla deer, remove `Template/WildAnimalDeer.rsc`. To restore va
 - Special meals and workstations.
 
 ## Changelog
+### 0.5.2
+- Fixed the lighting: the sun did not light the models, so they looked flat and dark.
+- Lighter colors, and new textures with fur, wool and feathers.
+- Fixed the mixed herds: far fewer herds, each with its own territory. Bears, wolves, foxes, pigs and deer stay in the forest, and no herd stops in areas with water, roads, buildings or fields.
+- Animals start eating from a standing pose and lower their heads slowly. Before, they joined an animation that was already halfway through.
+- Animations now play at their intended speed. They were playing 25% too fast.
+- The Ultra and High models are used up to a greater distance.
+
 ### 0.5.1
 - New animations for all the animals: slower and softer, without static poses at the start, and with feet that no longer slide. Each species has its own movement.
 - Longer blending between animations and smoother turns.

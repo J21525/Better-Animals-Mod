@@ -22,32 +22,32 @@ import math
 import bpy
 from mathutils import Matrix, Vector
 
-FPS = 24
+FPS = 30                 # Banished siempre lee los fotogramas del FBX a 30 por segundo
 WALK_START = 10
-IDLES = ((120, 336), (350, 590), (604, 820))     # mirar, comer, tercer reposo
-LAST_FRAME = 830
+IDLES = ((150, 630), (660, 1140), (1170, 1650))  # mirar, comer, tercer reposo (16 s cada uno)
+LAST_FRAME = 1660
 TAU = 2 * math.pi
 
-BASE = dict(cycle=48, cycles=1, swing=17, duty=.64, lift=.10, bob=.010, breath=3, look=1.0, nod=1.0, tail=1.0, chew=1.0, sweep=1.0, third="shake")
-BIRD = dict(BASE, cycle=32, cycles=2, duty=.62, lift=.22, bob=.022, breath=5, look=1.1, third="flap")
+BASE = dict(cycle=60, cycles=1, swing=17, duty=.64, lift=.10, bob=.010, breath=4, look=1.0, nod=1.0, tail=1.0, chew=1.0, sweep=1.0, third="shake")
+BIRD = dict(BASE, cycle=40, cycles=2, duty=.62, lift=.22, bob=.022, breath=7, look=1.1, third="flap")
 PROFILES = {
-    "Bear": dict(BASE, cycle=54, swing=13, lift=.09, bob=.012, look=.8, nod=1.5, tail=.2, sweep=1.5, third="sniff"),
-    "Bison": dict(BASE, cycle=54, swing=15, lift=.09, look=.6, nod=1.4, tail=1.1, third="rest"),
+    "Bear": dict(BASE, cycle=68, swing=13, lift=.09, bob=.012, look=.8, nod=1.5, tail=.2, sweep=1.5, third="sniff"),
+    "Bison": dict(BASE, cycle=68, swing=15, lift=.09, look=.6, nod=1.4, tail=1.1, third="rest"),
     "Chicken": dict(BIRD, swing=22),
-    "Cow": dict(BASE, cycle=54, swing=16, look=.8, nod=1.2, tail=1.2, third="shake"),
-    "Deer": dict(BASE, cycle=46, swing=18, lift=.14, look=1.1, nod=.9, tail=.9, chew=.8, third="alert"),
+    "Cow": dict(BASE, cycle=68, swing=16, look=.8, nod=1.2, tail=1.2, third="shake"),
+    "Deer": dict(BASE, cycle=58, swing=18, lift=.14, look=1.1, nod=.9, tail=.9, chew=.8, third="alert"),
     "Donkey": dict(BASE, look=.9, nod=1.3, third="rest"),
     "Duck": dict(BIRD, swing=19, lift=.30, look=.8),
-    "Fox": dict(BASE, cycle=36, cycles=2, swing=18, lift=.12, breath=4, look=1.1, tail=.8, sweep=1.4, third="alert"),
-    "Goat": dict(BASE, cycle=42, swing=18, lift=.13, third="shake"),
-    "GuineaPig": dict(BASE, cycle=30, cycles=2, swing=18, breath=7, look=.7, chew=.7, third="sniff"),
-    "Horse": dict(BASE, cycle=52, swing=17, lift=.12, look=.9, nod=1.4, tail=1.3, third="rest"),
-    "Llama": dict(BASE, cycle=50, swing=17, look=1.1, nod=1.2, tail=.5, third="alert"),
-    "Pig": dict(BASE, cycle=42, swing=16, look=.7, nod=.8, tail=1.2, sweep=1.8, third="shake"),
-    "Rabbit": dict(BASE, cycle=36, cycles=2, swing=24, duty=.42, gait="hop", breath=7, look=.7, chew=.7, tail=.4, third="sniff"),
-    "Sheep": dict(BASE, cycle=44, swing=16, look=.8, tail=.7, third="shake"),
-    "Turkey": dict(BIRD, cycle=40, swing=20, lift=.26, look=1.0, breath=4),
-    "Wolf": dict(BASE, cycle=42, swing=18, lift=.12, look=1.0, nod=1.2, tail=.7, sweep=1.4, third="alert"),
+    "Fox": dict(BASE, cycle=44, cycles=2, swing=18, lift=.12, breath=6, look=1.1, tail=.8, sweep=1.4, third="alert"),
+    "Goat": dict(BASE, cycle=52, swing=18, lift=.13, third="shake"),
+    "GuineaPig": dict(BASE, cycle=38, cycles=2, swing=18, breath=10, look=.7, chew=.7, third="sniff"),
+    "Horse": dict(BASE, cycle=64, swing=17, lift=.12, look=.9, nod=1.4, tail=1.3, third="rest"),
+    "Llama": dict(BASE, cycle=62, swing=17, look=1.1, nod=1.2, tail=.5, third="alert"),
+    "Pig": dict(BASE, cycle=52, swing=16, look=.7, nod=.8, tail=1.2, sweep=1.8, third="shake"),
+    "Rabbit": dict(BASE, cycle=44, cycles=2, swing=24, duty=.42, gait="hop", breath=10, look=.7, chew=.7, tail=.4, third="sniff"),
+    "Sheep": dict(BASE, cycle=56, swing=16, look=.8, tail=.7, third="shake"),
+    "Turkey": dict(BIRD, cycle=50, swing=20, lift=.26, look=1.0, breath=6),
+    "Wolf": dict(BASE, cycle=52, swing=18, lift=.12, look=1.0, nod=1.2, tail=.7, sweep=1.4, third="alert"),
 }
 
 
@@ -190,7 +190,7 @@ def pose(anim, t, p, legs, graze, dip, bird):
     add("Head", -.6 * air(.26) - 1.0 * drift(t - .03, seed + 1), 1.2 * drift(t - .03, seed + 3), .8 * drift(t, seed + 4))
     add("WingL", 0, 0, .9 * air(.05) + .6)
     add("WingR", 0, 0, -.9 * air(.05) - .6)
-    wag(p["tail"] * (4.5 * sin(2 * TAU * t + seed) + 2.0 * sin(5 * TAU * t + 2 * seed)))
+    wag(p["tail"] * (4.5 * sin(3 * TAU * t + seed) + 2.0 * sin(7 * TAU * t + 2 * seed)))
 
     if anim == "Idle0":                                  # mirar a los lados; la cabeza va primero y el cuello la sigue
         gaze = lambda lag: pulse(t - lag, .04, .22, .36, .52) - .85 * pulse(t - lag, .48, .68, .80, .97)
@@ -201,37 +201,38 @@ def pose(anim, t, p, legs, graze, dip, bird):
         add("Body", 0, 1.5 * gaze(.035), .6 * gaze(.035))
         shift[1] += .010 * gaze(.03)
     elif anim == "Idle1":                                # bajar la cabeza, comer sin prisa y volver a subirla
-        down = lambda lag=0.0: pulse(t - lag, .02, .24, .78, .97)
-        eating = pulse(t, .20, .28, .74, .80)
+        # Se queda un momento de pie, baja en unos 5 s (primero el cuello, luego la cabeza) y sube igual de despacio.
+        down = lambda lag=0.0: pulse(t - lag, .05, .37, .72, .96)
+        eating = pulse(t, .33, .42, .69, .76)
         if bird:
-            peck = eating * (.5 - .5 * cos(7 * TAU * t)) ** 1.5
+            peck = eating * (.5 - .5 * cos(9 * TAU * t)) ** 1.5
             reach_ = .80 * down() + .20 * peck
         else:
             peck = 0.0
             reach_ = down()
-        bite = eating * p["chew"] * (1.6 * sin(12 * TAU * t) + .9 * sin(5 * TAU * t + 1)) * (0 if bird else 1)
+        bite = eating * p["chew"] * (1.4 * sin(19 * TAU * t) + .9 * sin(7 * TAU * t + 1)) * (0 if bird else 1)
         across = p["sweep"] * eating * (.7 * sin(2 * TAU * t - .6) + .3 * sin(4 * TAU * t))
         add("Body", dip * down(.01))
         add("Neck", graze[0] * reach_, 3.0 * across)
-        add("Neck2", graze[1] * (.80 * down(.012) + .20 * peck if bird else down(.012)), 2.5 * across)
-        add("Head", graze[2] * (.80 * down(.024) + .20 * peck if bird else down(.024)) + bite, 2.0 * across, 1.5 * across)
+        add("Neck2", graze[1] * (.80 * down(.025) + .20 * peck if bird else down(.025)), 2.5 * across)
+        add("Head", graze[2] * (.80 * down(.045) + .20 * peck if bird else down(.045)) + bite, 2.0 * across, 1.5 * across)
         if not bird:                                     # adelanta una mano para llegar mejor
-            moving = pulse(t, .03, .08, .09, .16) + pulse(t, .84, .89, .90, .97)
-            feet["FrontL"][0] += .11 * pulse(t, .03, .16, .84, .97)
+            moving = pulse(t, .10, .15, .16, .22) + pulse(t, .84, .89, .90, .96)
+            feet["FrontL"][0] += .11 * pulse(t, .10, .22, .84, .96)
             feet["FrontL"][1] += .035 * moving
             shift[0] += .012 * down()
     else:
         kind = p["third"]
         if kind == "flap":                               # ahuecar las alas, batirlas despacio y recolocarse
-            open_ = pulse(t, .10, .28, .50, .70)
-            beat = open_ * (.55 - .45 * cos(6 * TAU * t))
+            open_ = pulse(t, .10, .24, .42, .56)
+            beat = open_ * (.55 - .45 * cos(13 * TAU * t))
             add("WingL", 0, 0, 52 * beat)
             add("WingR", 0, 0, -52 * beat)
             add("Body", -6 * open_)
-            add("Neck", -7 * pulse(t - .01, .08, .26, .52, .72))
-            add("Head", 5 * pulse(t - .02, .08, .26, .52, .72))
+            add("Neck", -7 * pulse(t - .01, .08, .23, .44, .58))
+            add("Head", 5 * pulse(t - .02, .08, .23, .44, .58))
             shift[2] += .012 * open_
-            add("Tail", 0, 7 * pulse(t, .66, .74, .84, .94) * sin(10 * TAU * t))
+            add("Tail", 0, 7 * pulse(t, .66, .74, .84, .94) * sin(17 * TAU * t))
         elif kind in ("alert", "sniff"):                 # levantar la cabeza y escuchar u olfatear
             up = lambda lag=0.0: pulse(t - lag, .06, .22, .70, .92)
             turn = lambda lag=0.0: pulse(t - lag, .28, .38, .48, .58) - pulse(t - lag, .48, .60, .68, .82)
@@ -241,8 +242,8 @@ def pose(anim, t, p, legs, graze, dip, bird):
             add("Neck2", -7 * k * up(.01), 6 * turn(.01))
             add("Head", (12 if kind == "alert" else 2) * k * up(), 8 * turn(), 2 * turn())
             if kind == "sniff":
-                add("Head", 1.8 * up() * sin(14 * TAU * t) * (.6 + .4 * sin(3 * TAU * t)))
-            wag(p["tail"] * 9 * pulse(t, .30, .40, .56, .70) * sin(8 * TAU * t))
+                add("Head", 1.8 * up() * sin(25 * TAU * t) * (.6 + .4 * sin(3 * TAU * t)))
+            wag(p["tail"] * 9 * pulse(t, .30, .40, .56, .70) * sin(13 * TAU * t))
         elif kind == "rest":                             # descansar una pata trasera y espantar moscas
             lean = pulse(t, .04, .24, .72, .94)
             shift[1] += -.035 * lean
@@ -253,14 +254,14 @@ def pose(anim, t, p, legs, graze, dip, bird):
             add("Neck", 7 * pulse(t - .02, .04, .30, .68, .94))
             add("Neck2", 5 * pulse(t - .03, .04, .30, .68, .94))
             add("Head", 3 * pulse(t - .04, .04, .30, .68, .94))
-            wag(p["tail"] * 15 * pulse(t, .22, .34, .62, .78) * sin(6 * TAU * t))
+            wag(p["tail"] * 15 * pulse(t, .22, .34, .62, .78) * sin(10 * TAU * t))
         else:                                            # sacudir la cabeza con calma y mover la cola
-            shake = lambda lag=0.0: pulse(t - lag, .12, .20, .27, .38) * sin(14 * TAU * (t - lag))
+            shake = lambda lag=0.0: pulse(t - lag, .12, .20, .27, .38) * sin(22 * TAU * (t - lag))
             low = pulse(t, .06, .20, .28, .46)
             add("Neck", 6 * low, 0, 2.0 * shake(.012))
             add("Neck2", 4 * low, 0, 3.0 * shake(.006))
             add("Head", -2 * low, 2.0 * shake(), 7.0 * shake())
-            wag(p["tail"] * 15 * pulse(t, .46, .58, .80, .94) * sin(6 * TAU * t))
+            wag(p["tail"] * 15 * pulse(t, .46, .58, .80, .94) * sin(10 * TAU * t))
     return rot, tuple(shift), feet
 
 
@@ -289,13 +290,16 @@ def animate(rig, species, graze, dip=4.5):
     for frame in range(LAST_FRAME + 1):
         name, first, last = min(spans, key=lambda s: max(s[1] - frame, frame - s[2], 0))
         t = (frame - first) / (last - first)
+        resting = frame < 5                              # los primeros fotogramas son la postura de modelado
         rot, shift, feet = pose(name, t % 1.0 if t != 1 else 0.0, p, legs, graze, dip, bird)
-        rig.location.x = distance * t if name == "Walk" else 0.0
+        if resting:
+            rot, shift, feet = {}, (0, 0, 0), {key: (0, 0) for key in legs}
+        rig.location.x = 0.0 if resting else distance * t if name == "Walk" else 0.0
         rig.keyframe_insert("location", frame=frame)
         rot = {k: tuple(v) for k, v in rot.items()}
         for key, leg in legs.items():
             dx, dz = feet[key]
-            up, low = leg.solve((dx - shift[0]) * hip, (dz - shift[2]) * hip)
+            up, low = (0, 0) if resting else leg.solve((dx - shift[0]) * hip, (dz - shift[2]) * hip)
             lean = -math.degrees(shift[1] * hip / leg.hip)   # el pie no se mueve cuando el cuerpo se ladea
             rot[leg.up], rot[leg.low] = (up, 0, lean), (low, 0, 0)
         for bone in rig.pose.bones:
