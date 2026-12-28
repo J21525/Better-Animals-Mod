@@ -462,28 +462,190 @@ ControlUIConfig workButtonConfig
 	int _controlId = 0;
 }
 
-CheckDescription enableTradeWorkButton : "Dialog/Work.rsc:enableWorkCheck"
+CheckDescription enableTradeWorkButton
 {
-	ElementDescription _content = "labelTradeWorkUncheck";	
-	ElementDescription _check = "labelTradeWorkCheck";	
-	Alignment _alignment = TopRight;
+	ElementDescription _enabledBorder = "commonButtonEnabled";
+	ElementDescription _disabledBorder = "commonButtonDisabled";
+	ElementDescription _highlightedBorder = "commonButtonHighlight";
+	ElementDescription _pressedBorder = "commonButtonPressed";
+	Color _enabledColor = 0xFF2E2B28;
+	Color _disabledColor = 0xFF2E2B28;
+	Color _highlightedColor = 0xFF2E2B28;
+	Color _pressedColor = 0xFF2E2B28;
+	ElementDescription _check = "labelTradeWorkCheck";
+	ElementDescription _content = "labelTradeWorkUncheck";
 	int _topPad = 0;
+	Dialog _toolTipDialog = "Dialog/ToolTip.rsc";
+	StringTable _toolTipStringTable = "Dialog/StringTable.rsc:gameDialogs";
+	String _toolTipText = "EnableWorkTip";
+	Alignment _alignment = TopRight;
 }
 
-LabelDescription labelTradeWorkCheck : "Dialog/Work.rsc:labelEnableWork"
+LabelDescription labelTradeWorkCheck
 {
-	String _spriteName = "TradeWork";	
-	int _imageWidth = 16;
-	int _imageHeight = 16;
-	int _minWidth = 64;
-	int _minHeight = 22;
-	int _spacing = 4;
+	int _topPad = 4;
 	int _leftPad = 4;
 	int _rightPad = 4;
+	int _bottomPad = 4;
+	int _minWidth = 64;
+	int _minHeight = 22;
+	Alignment _alignment = MidCenter;
+	Font _font = "Font/FontSmall.rsc";
+	StringTable _stringTable = "Dialog/StringTable.rsc:gameDialogs";
+	String _text = "EnableWork";
+	SpriteSheet _spriteSheet = "Dialog/SpriteSheet.rsc";
+	int _spacing = 4;
 	LabelPosition _labelPosition = TextRight;
+	Alignment _textAlignment = MidCenter;
+	String _spriteName = "TradeWork";
+	int _imageWidth = 16;
+	int _imageHeight = 16;
 }
 
 LabelDescription labelTradeWorkUncheck : "labelTradeWorkCheck"
 {
+	Color _color = 0xFF2E2B28;
+}
+
+GroupDescription commonButtonEnabled
+{
+	ElementDescription _elements
+	[
+		"sunkenBorder",
+		"buttonEnabledBorderPad"
+	]
+}
+
+BorderDescription sunkenBorder
+{
+	SpriteSheet _spriteSheet = "Dialog/SpriteSheet.rsc";
+	String _upperLeft = "SunkenUpperLeft";
+	String _upperCenter = "SunkenUpperCenter";
+	String _upperRight = "SunkenUpperRight";
+	String _midLeft = "SunkenMidLeft";
+	String _midCenter = "SunkenMidCenter";
+	String _midRight = "SunkenMidRight";
+	String _lowerLeft = "SunkenLowerLeft";
+	String _lowerCenter = "SunkenLowerCenter";
+	String _lowerRight = "SunkenLowerRight";
+}
+
+BorderDescription buttonEnabledBorderPad
+{
+	SpriteSheet _spriteSheet = "Dialog/SpriteSheet.rsc";
+	String _upperLeft = "ButtonUpperLeftEn";
+	String _upperCenter = "ButtonUpperCenterEn";
+	String _upperRight = "ButtonUpperRightEn";
+	String _midLeft = "ButtonMidLeftEn";
+	String _midCenter = "ButtonMidCenterEn";
+	String _midRight = "ButtonMidRightEn";
+	String _lowerLeft = "ButtonLowerLeftEn";
+	String _lowerCenter = "ButtonLowerCenterEn";
+	String _lowerRight = "ButtonLowerRightEn";
+	int _leftPad = 3;
+	int _rightPad = 3;
+	int _topPad = 3;
+	int _bottomPad = 3;
+}
+
+GroupDescription commonButtonDisabled
+{
+	ElementDescription _elements
+	[
+		"sunkenBorder",
+		"buttonDisabledBorderPad"
+	]
+}
+
+BorderDescription buttonDisabledBorderPad
+{
+	SpriteSheet _spriteSheet = "Dialog/SpriteSheet.rsc";
+	String _upperLeft = "ButtonUpperLeftDi";
+	String _upperCenter = "ButtonUpperCenterDi";
+	String _upperRight = "ButtonUpperRightDi";
+	String _midLeft = "ButtonMidLeftDi";
+	String _midCenter = "ButtonMidCenterDi";
+	String _midRight = "ButtonMidRightDi";
+	String _lowerLeft = "ButtonLowerLeftDi";
+	String _lowerCenter = "ButtonLowerCenterDi";
+	String _lowerRight = "ButtonLowerRightDi";
+	int _leftPad = 3;
+	int _rightPad = 3;
+	int _topPad = 3;
+	int _bottomPad = 3;
+}
+
+GroupDescription commonButtonHighlight
+{
+	ElementDescription _elements
+	[
+		"sunkenBorder",
+		"buttonHighlightBorderPad"
+	]
+}
+
+BorderDescription buttonHighlightBorderPad
+{
+	SpriteSheet _spriteSheet = "Dialog/SpriteSheet.rsc";
+	String _upperLeft = "ButtonUpperLeftHi";
+	String _upperCenter = "ButtonUpperCenterHi";
+	String _upperRight = "ButtonUpperRightHi";
+	String _midLeft = "ButtonMidLeftHi";
+	String _midCenter = "ButtonMidCenterHi";
+	String _midRight = "ButtonMidRightHi";
+	String _lowerLeft = "ButtonLowerLeftHi";
+	String _lowerCenter = "ButtonLowerCenterHi";
+	String _lowerRight = "ButtonLowerRightHi";
+	int _leftPad = 3;
+	int _rightPad = 3;
+	int _topPad = 3;
+	int _bottomPad = 3;
+}
+
+GroupDescription commonButtonPressed
+{
+	ElementDescription _elements
+	[
+		"sunkenBorder",
+		"buttonPressedBorderPad"
+	]
+}
+
+BorderDescription buttonPressedBorderPad
+{
+	SpriteSheet _spriteSheet = "Dialog/SpriteSheet.rsc";
+	String _upperLeft = "ButtonUpperLeftPr";
+	String _upperCenter = "ButtonUpperCenterPr";
+	String _upperRight = "ButtonUpperRightPr";
+	String _midLeft = "ButtonMidLeftPr";
+	String _midCenter = "ButtonMidCenterPr";
+	String _midRight = "ButtonMidRightPr";
+	String _lowerLeft = "ButtonLowerLeftPr";
+	String _lowerCenter = "ButtonLowerCenterPr";
+	String _lowerRight = "ButtonLowerRightPr";
+	int _leftPad = 3;
+	int _rightPad = 3;
+	int _topPad = 3;
+	int _bottomPad = 3;
+}
+
+ImageDescription checkSimpleChecked
+{
+	int _topPad = 5;
+	int _leftPad = 5;
+	int _rightPad = 5;
+	int _bottomPad = 5;
+	SpriteSheet _spriteSheet = "Dialog/SpriteSheet.rsc";
+	String _spriteName = "SimpleCheck";
+}
+
+ImageDescription checkSimpleUnchecked
+{
+	int _topPad = 5;
+	int _leftPad = 5;
+	int _rightPad = 5;
+	int _bottomPad = 5;
+	SpriteSheet _spriteSheet = "Dialog/SpriteSheet.rsc";
+	String _spriteName = "SimpleCheck";
 	Color _color = 0xFF2E2B28;
 }
