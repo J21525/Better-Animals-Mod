@@ -59,8 +59,8 @@ AnimalDescription animal
 {
 	ComponentDescription _rawMaterial
 	[
-		"Template/RawMaterialVenison.rsc"
-		"Template/RawMaterialLeather.rsc"
+		"Template/RawMaterialRawHorse.rsc"
+		"Template/RawMaterialHorseSkin.rsc"
 	]
 
 	int _roamSize = 12;

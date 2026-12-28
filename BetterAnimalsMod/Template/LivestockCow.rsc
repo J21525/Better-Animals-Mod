@@ -50,19 +50,21 @@ SelectDescription select
 
 AnimalDescription animal
 {
-	ComponentDescription _rawMaterial 
+	ComponentDescription _rawMaterial
 	[
-		"Template/RawMaterialBeef.rsc"
-		"Template/RawMaterialLeather.rsc"
+		"Template/RawMaterialRawCow.rsc"
+		"Template/RawMaterialCowSkin.rsc"
+		"Template/RawMaterialRawCow.rsc"
+		"Template/RawMaterialCowSkin.rsc"
 	]
 	
 	int _roamSize = 5;
 	int _requiredArea = 20;
 	
-	float _maxAge = 6.0;
+	float _maxAge = 8.0;
 	float _maxAgeTolerance = 1.0;
 	float _ageForOffspring = 0.8;
-	float _offspringTerm = 0.6;
+	float _offspringTerm = 0.9;
 	float _offsprintTermTolerance = 0.20;
 }
 
@@ -98,6 +100,9 @@ ModelDescription model
 	bool _randomIndex = true;
 }
 
-LivestockDescription livestock 
-{ 
+LivestockDescription livestock
+{
+	ComponentDescription _additionalRawMaterial = "Template/RawMaterialCowMilk.rsc";
+	float _additionalCreateInMonths = 0.5;
+	ResourceLimit _resourceLimit = Food;
 }

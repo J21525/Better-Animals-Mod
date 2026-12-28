@@ -1,0 +1,5 @@
+PointList resource
+{
+	String _meshName = "Models\BA_Tannery.fbx";
+	String _subObject = "points";
+}

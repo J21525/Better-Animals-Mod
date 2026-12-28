@@ -52,16 +52,19 @@ AnimalDescription animal
 {
 	ComponentDescription _rawMaterial
 	[
-		"Template/RawMaterialLeather.rsc"
+		"Template/RawMaterialRawDonkey.rsc"
+		"Template/RawMaterialDonkeySkin.rsc"
+		"Template/RawMaterialRawDonkey.rsc"
+		"Template/RawMaterialDonkeySkin.rsc"
 	]
 	
 	int _roamSize = 7;
 	int _requiredArea = 20;
 	
-	float _maxAge = 15.0;
+	float _maxAge = 12.0;
 	float _maxAgeTolerance = 0.25;
-	float _ageForOffspring = 2.0;
-	float _offspringTerm = 1.0;
+	float _ageForOffspring = 1.6;
+	float _offspringTerm = 0.85;
 	float _offsprintTermTolerance = 0.20;
 }
 
@@ -95,4 +98,7 @@ ModelDescription model
 
 LivestockDescription livestock
 {
+	ComponentDescription _additionalRawMaterial = "Template/RawMaterialDonkeyMilk.rsc";
+	float _additionalCreateInMonths = 0.8;
+	ResourceLimit _resourceLimit = Food;
 }

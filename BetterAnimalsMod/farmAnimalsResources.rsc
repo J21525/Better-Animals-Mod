@@ -25,5 +25,12 @@ ExternalList resource
 		"Template/PopulationFox.rsc",
 		"Template/PopulationWolf.rsc",
 		"Game/StartCondition/StartConditions.rsc",
+		"BuildingToolbar.rsc:butchery",
+		"BuildingToolbar.rsc:tannery",
+		"Template/Citizen.rsc:storage",
+		"Template/StorageBarn.rsc:storage",
+		"Template/StorageCart.rsc:storage",
+		"Template/TradingPost.rsc:storage",
+		"Template/TradingPost.rsc:trade",
 	]
 }

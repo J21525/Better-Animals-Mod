@@ -2,8 +2,8 @@ SpriteSheet resource
 {
 	String _materialName = "AnimalSpriteSheetMaterial.rsc";
 	String _imageName = "Build/AnimalSpriteSheet.png";
-	int _imageWidth = 256;
-	int _imageHeight = 256;
+	int _imageWidth = 512;
+	int _imageHeight = 512;
 	bool _padForFiltering = true;
 	
 	Sprite _sprites
@@ -39,5 +39,143 @@ SpriteSheet resource
 		{ String _name = "DuckEggSmall";	String _source = "UI/Sprite/DuckEggSmall.png"; }
 		{ String _name = "TurkeyEgg";	String _source = "UI/Sprite/TurkeyEgg.png"; }
 		{ String _name = "TurkeyEggSmall";	String _source = "UI/Sprite/TurkeyEggSmall.png"; }
+		{ String _name = "RawChicken";	String _source = "UI/Sprite/RawChicken.png"; }
+		{ String _name = "RawChickenSmall";	String _source = "UI/Sprite/RawChickenSmall.png"; }
+		{ String _name = "RawDuck";	String _source = "UI/Sprite/RawDuck.png"; }
+		{ String _name = "RawDuckSmall";	String _source = "UI/Sprite/RawDuckSmall.png"; }
+		{ String _name = "RawTurkey";	String _source = "UI/Sprite/RawTurkey.png"; }
+		{ String _name = "RawTurkeySmall";	String _source = "UI/Sprite/RawTurkeySmall.png"; }
+		{ String _name = "RawGuineaPig";	String _source = "UI/Sprite/RawGuineaPig.png"; }
+		{ String _name = "RawGuineaPigSmall";	String _source = "UI/Sprite/RawGuineaPigSmall.png"; }
+		{ String _name = "RawRabbit";	String _source = "UI/Sprite/RawRabbit.png"; }
+		{ String _name = "RawRabbitSmall";	String _source = "UI/Sprite/RawRabbitSmall.png"; }
+		{ String _name = "RawGoat";	String _source = "UI/Sprite/RawGoat.png"; }
+		{ String _name = "RawGoatSmall";	String _source = "UI/Sprite/RawGoatSmall.png"; }
+		{ String _name = "RawSheep";	String _source = "UI/Sprite/RawSheep.png"; }
+		{ String _name = "RawSheepSmall";	String _source = "UI/Sprite/RawSheepSmall.png"; }
+		{ String _name = "RawLlama";	String _source = "UI/Sprite/RawLlama.png"; }
+		{ String _name = "RawLlamaSmall";	String _source = "UI/Sprite/RawLlamaSmall.png"; }
+		{ String _name = "RawPig";	String _source = "UI/Sprite/RawPig.png"; }
+		{ String _name = "RawPigSmall";	String _source = "UI/Sprite/RawPigSmall.png"; }
+		{ String _name = "RawDonkey";	String _source = "UI/Sprite/RawDonkey.png"; }
+		{ String _name = "RawDonkeySmall";	String _source = "UI/Sprite/RawDonkeySmall.png"; }
+		{ String _name = "RawHorse";	String _source = "UI/Sprite/RawHorse.png"; }
+		{ String _name = "RawHorseSmall";	String _source = "UI/Sprite/RawHorseSmall.png"; }
+		{ String _name = "RawCow";	String _source = "UI/Sprite/RawCow.png"; }
+		{ String _name = "RawCowSmall";	String _source = "UI/Sprite/RawCowSmall.png"; }
+		{ String _name = "RawDeer";	String _source = "UI/Sprite/RawDeer.png"; }
+		{ String _name = "RawDeerSmall";	String _source = "UI/Sprite/RawDeerSmall.png"; }
+		{ String _name = "RawBear";	String _source = "UI/Sprite/RawBear.png"; }
+		{ String _name = "RawBearSmall";	String _source = "UI/Sprite/RawBearSmall.png"; }
+		{ String _name = "RawBison";	String _source = "UI/Sprite/RawBison.png"; }
+		{ String _name = "RawBisonSmall";	String _source = "UI/Sprite/RawBisonSmall.png"; }
+		{ String _name = "RawFox";	String _source = "UI/Sprite/RawFox.png"; }
+		{ String _name = "RawFoxSmall";	String _source = "UI/Sprite/RawFoxSmall.png"; }
+		{ String _name = "RawWolf";	String _source = "UI/Sprite/RawWolf.png"; }
+		{ String _name = "RawWolfSmall";	String _source = "UI/Sprite/RawWolfSmall.png"; }
+		{ String _name = "PreparedChicken";	String _source = "UI/Sprite/PreparedChicken.png"; }
+		{ String _name = "PreparedChickenSmall";	String _source = "UI/Sprite/PreparedChickenSmall.png"; }
+		{ String _name = "PreparedDuck";	String _source = "UI/Sprite/PreparedDuck.png"; }
+		{ String _name = "PreparedDuckSmall";	String _source = "UI/Sprite/PreparedDuckSmall.png"; }
+		{ String _name = "PreparedTurkey";	String _source = "UI/Sprite/PreparedTurkey.png"; }
+		{ String _name = "PreparedTurkeySmall";	String _source = "UI/Sprite/PreparedTurkeySmall.png"; }
+		{ String _name = "PreparedGuineaPig";	String _source = "UI/Sprite/PreparedGuineaPig.png"; }
+		{ String _name = "PreparedGuineaPigSmall";	String _source = "UI/Sprite/PreparedGuineaPigSmall.png"; }
+		{ String _name = "PreparedRabbit";	String _source = "UI/Sprite/PreparedRabbit.png"; }
+		{ String _name = "PreparedRabbitSmall";	String _source = "UI/Sprite/PreparedRabbitSmall.png"; }
+		{ String _name = "PreparedGoat";	String _source = "UI/Sprite/PreparedGoat.png"; }
+		{ String _name = "PreparedGoatSmall";	String _source = "UI/Sprite/PreparedGoatSmall.png"; }
+		{ String _name = "PreparedSheep";	String _source = "UI/Sprite/PreparedSheep.png"; }
+		{ String _name = "PreparedSheepSmall";	String _source = "UI/Sprite/PreparedSheepSmall.png"; }
+		{ String _name = "PreparedLlama";	String _source = "UI/Sprite/PreparedLlama.png"; }
+		{ String _name = "PreparedLlamaSmall";	String _source = "UI/Sprite/PreparedLlamaSmall.png"; }
+		{ String _name = "PreparedPig";	String _source = "UI/Sprite/PreparedPig.png"; }
+		{ String _name = "PreparedPigSmall";	String _source = "UI/Sprite/PreparedPigSmall.png"; }
+		{ String _name = "PreparedDonkey";	String _source = "UI/Sprite/PreparedDonkey.png"; }
+		{ String _name = "PreparedDonkeySmall";	String _source = "UI/Sprite/PreparedDonkeySmall.png"; }
+		{ String _name = "PreparedHorse";	String _source = "UI/Sprite/PreparedHorse.png"; }
+		{ String _name = "PreparedHorseSmall";	String _source = "UI/Sprite/PreparedHorseSmall.png"; }
+		{ String _name = "PreparedCow";	String _source = "UI/Sprite/PreparedCow.png"; }
+		{ String _name = "PreparedCowSmall";	String _source = "UI/Sprite/PreparedCowSmall.png"; }
+		{ String _name = "PreparedDeer";	String _source = "UI/Sprite/PreparedDeer.png"; }
+		{ String _name = "PreparedDeerSmall";	String _source = "UI/Sprite/PreparedDeerSmall.png"; }
+		{ String _name = "PreparedBear";	String _source = "UI/Sprite/PreparedBear.png"; }
+		{ String _name = "PreparedBearSmall";	String _source = "UI/Sprite/PreparedBearSmall.png"; }
+		{ String _name = "PreparedBison";	String _source = "UI/Sprite/PreparedBison.png"; }
+		{ String _name = "PreparedBisonSmall";	String _source = "UI/Sprite/PreparedBisonSmall.png"; }
+		{ String _name = "PreparedFox";	String _source = "UI/Sprite/PreparedFox.png"; }
+		{ String _name = "PreparedFoxSmall";	String _source = "UI/Sprite/PreparedFoxSmall.png"; }
+		{ String _name = "PreparedWolf";	String _source = "UI/Sprite/PreparedWolf.png"; }
+		{ String _name = "PreparedWolfSmall";	String _source = "UI/Sprite/PreparedWolfSmall.png"; }
+		{ String _name = "Sausage";	String _source = "UI/Sprite/Sausage.png"; }
+		{ String _name = "SausageSmall";	String _source = "UI/Sprite/SausageSmall.png"; }
+		{ String _name = "CuredMeat";	String _source = "UI/Sprite/CuredMeat.png"; }
+		{ String _name = "CuredMeatSmall";	String _source = "UI/Sprite/CuredMeatSmall.png"; }
+		{ String _name = "SmokedHam";	String _source = "UI/Sprite/SmokedHam.png"; }
+		{ String _name = "SmokedHamSmall";	String _source = "UI/Sprite/SmokedHamSmall.png"; }
+		{ String _name = "RoastChicken";	String _source = "UI/Sprite/RoastChicken.png"; }
+		{ String _name = "RoastChickenSmall";	String _source = "UI/Sprite/RoastChickenSmall.png"; }
+		{ String _name = "DuckConfit";	String _source = "UI/Sprite/DuckConfit.png"; }
+		{ String _name = "DuckConfitSmall";	String _source = "UI/Sprite/DuckConfitSmall.png"; }
+		{ String _name = "RoastTurkey";	String _source = "UI/Sprite/RoastTurkey.png"; }
+		{ String _name = "RoastTurkeySmall";	String _source = "UI/Sprite/RoastTurkeySmall.png"; }
+		{ String _name = "RabbitStew";	String _source = "UI/Sprite/RabbitStew.png"; }
+		{ String _name = "RabbitStewSmall";	String _source = "UI/Sprite/RabbitStewSmall.png"; }
+		{ String _name = "Skewers";	String _source = "UI/Sprite/Skewers.png"; }
+		{ String _name = "SkewersSmall";	String _source = "UI/Sprite/SkewersSmall.png"; }
+		{ String _name = "Jerky";	String _source = "UI/Sprite/Jerky.png"; }
+		{ String _name = "JerkySmall";	String _source = "UI/Sprite/JerkySmall.png"; }
+		{ String _name = "MeatPie";	String _source = "UI/Sprite/MeatPie.png"; }
+		{ String _name = "MeatPieSmall";	String _source = "UI/Sprite/MeatPieSmall.png"; }
+		{ String _name = "BeefStew";	String _source = "UI/Sprite/BeefStew.png"; }
+		{ String _name = "BeefStewSmall";	String _source = "UI/Sprite/BeefStewSmall.png"; }
+		{ String _name = "MuttonStew";	String _source = "UI/Sprite/MuttonStew.png"; }
+		{ String _name = "MuttonStewSmall";	String _source = "UI/Sprite/MuttonStewSmall.png"; }
+		{ String _name = "HunterStew";	String _source = "UI/Sprite/HunterStew.png"; }
+		{ String _name = "HunterStewSmall";	String _source = "UI/Sprite/HunterStewSmall.png"; }
+		{ String _name = "RabbitSkin";	String _source = "UI/Sprite/RabbitSkin.png"; }
+		{ String _name = "RabbitSkinSmall";	String _source = "UI/Sprite/RabbitSkinSmall.png"; }
+		{ String _name = "GoatSkin";	String _source = "UI/Sprite/GoatSkin.png"; }
+		{ String _name = "GoatSkinSmall";	String _source = "UI/Sprite/GoatSkinSmall.png"; }
+		{ String _name = "SheepSkin";	String _source = "UI/Sprite/SheepSkin.png"; }
+		{ String _name = "SheepSkinSmall";	String _source = "UI/Sprite/SheepSkinSmall.png"; }
+		{ String _name = "LlamaSkin";	String _source = "UI/Sprite/LlamaSkin.png"; }
+		{ String _name = "LlamaSkinSmall";	String _source = "UI/Sprite/LlamaSkinSmall.png"; }
+		{ String _name = "PigSkin";	String _source = "UI/Sprite/PigSkin.png"; }
+		{ String _name = "PigSkinSmall";	String _source = "UI/Sprite/PigSkinSmall.png"; }
+		{ String _name = "DonkeySkin";	String _source = "UI/Sprite/DonkeySkin.png"; }
+		{ String _name = "DonkeySkinSmall";	String _source = "UI/Sprite/DonkeySkinSmall.png"; }
+		{ String _name = "HorseSkin";	String _source = "UI/Sprite/HorseSkin.png"; }
+		{ String _name = "HorseSkinSmall";	String _source = "UI/Sprite/HorseSkinSmall.png"; }
+		{ String _name = "CowSkin";	String _source = "UI/Sprite/CowSkin.png"; }
+		{ String _name = "CowSkinSmall";	String _source = "UI/Sprite/CowSkinSmall.png"; }
+		{ String _name = "DeerSkin";	String _source = "UI/Sprite/DeerSkin.png"; }
+		{ String _name = "DeerSkinSmall";	String _source = "UI/Sprite/DeerSkinSmall.png"; }
+		{ String _name = "BearSkin";	String _source = "UI/Sprite/BearSkin.png"; }
+		{ String _name = "BearSkinSmall";	String _source = "UI/Sprite/BearSkinSmall.png"; }
+		{ String _name = "BisonSkin";	String _source = "UI/Sprite/BisonSkin.png"; }
+		{ String _name = "BisonSkinSmall";	String _source = "UI/Sprite/BisonSkinSmall.png"; }
+		{ String _name = "FoxSkin";	String _source = "UI/Sprite/FoxSkin.png"; }
+		{ String _name = "FoxSkinSmall";	String _source = "UI/Sprite/FoxSkinSmall.png"; }
+		{ String _name = "WolfSkin";	String _source = "UI/Sprite/WolfSkin.png"; }
+		{ String _name = "WolfSkinSmall";	String _source = "UI/Sprite/WolfSkinSmall.png"; }
+		{ String _name = "Feathers";	String _source = "UI/Sprite/Feathers.png"; }
+		{ String _name = "FeathersSmall";	String _source = "UI/Sprite/FeathersSmall.png"; }
+		{ String _name = "LlamaWool";	String _source = "UI/Sprite/LlamaWool.png"; }
+		{ String _name = "LlamaWoolSmall";	String _source = "UI/Sprite/LlamaWoolSmall.png"; }
+		{ String _name = "CowMilk";	String _source = "UI/Sprite/CowMilk.png"; }
+		{ String _name = "CowMilkSmall";	String _source = "UI/Sprite/CowMilkSmall.png"; }
+		{ String _name = "DonkeyMilk";	String _source = "UI/Sprite/DonkeyMilk.png"; }
+		{ String _name = "DonkeyMilkSmall";	String _source = "UI/Sprite/DonkeyMilkSmall.png"; }
+		{ String _name = "GoatMilk";	String _source = "UI/Sprite/GoatMilk.png"; }
+		{ String _name = "GoatMilkSmall";	String _source = "UI/Sprite/GoatMilkSmall.png"; }
+		{ String _name = "LlamaMilk";	String _source = "UI/Sprite/LlamaMilk.png"; }
+		{ String _name = "LlamaMilkSmall";	String _source = "UI/Sprite/LlamaMilkSmall.png"; }
+		{ String _name = "BuildButchery";	String _source = "UI/Sprite/BuildButchery.png"; }
+		{ String _name = "ButcheryWork";	String _source = "UI/Sprite/ButcheryWork.png"; }
+		{ String _name = "ProfessionButcher";	String _source = "UI/Sprite/ProfessionButcher.png"; }
+		{ String _name = "BuildTannery";	String _source = "UI/Sprite/BuildTannery.png"; }
+		{ String _name = "TanneryWork";	String _source = "UI/Sprite/TanneryWork.png"; }
+		{ String _name = "ProfessionTanner";	String _source = "UI/Sprite/ProfessionTanner.png"; }
 	]
 }

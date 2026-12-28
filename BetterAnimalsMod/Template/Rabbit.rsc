@@ -52,16 +52,19 @@ AnimalDescription animal
 {
 	ComponentDescription _rawMaterial
 	[
-		"Template/RawMaterialChicken.rsc"
+		"Template/RawMaterialRawRabbit.rsc"
+		"Template/RawMaterialRabbitSkin.rsc"
+		"Template/RawMaterialRawRabbit.rsc"
+		"Template/RawMaterialRabbitSkin.rsc"
 	]
 	
 	int _roamSize = 4;
-	int _requiredArea = 4;
+	int _requiredArea = 6;
 	
-	float _maxAge = 3.0;
+	float _maxAge = 3.5;
 	float _maxAgeTolerance = 0.25;
 	float _ageForOffspring = 0.3;
-	float _offspringTerm = 0.15;
+	float _offspringTerm = 0.2;
 	float _offsprintTermTolerance = 0.20;
 }
 
@@ -103,4 +106,5 @@ ModelDescription model
 
 LivestockDescription livestock
 {
+
 }

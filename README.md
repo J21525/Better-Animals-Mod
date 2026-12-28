@@ -1,54 +1,57 @@
 # Better Animals
-**Better Animals** is a mod for Banished. It adds a new range of animals, reworks some of the vanilla ones and gives more weight to hunting and trading.
+**Better Animals** is a mod for Banished. It adds a new range of animals, reworks some of the vanilla ones and turns meat, skins and livestock into a production chain of their own.
 
 ## Version and Info
-Version 0.5.2
+Version 0.6.0
 
 - 17 animals with 84 models. Every animal in a pasture or in the wild gets one of its species' models at random. Models only differ in looks: products, prices, growth and behavior are the same for the whole species.
 - Each model has three quality levels, chosen by camera distance.
 - Each model has a walk and three idle animations, and every species moves in its own way. Animals keep breathing, shifting their weight and moving their tails while they rest, and their feet stay in place while they step.
 - Fur, wool and feathers are painted in the textures, with muted colors close to the terrain.
+- Every animal drops its own raw meat, and most drop their own skin. Raw meat cannot be eaten.
+- Two new buildings with their own workers: the Butchery (Butcher) and the Textile Treatment (Tanner).
+- 66 new resources with their own icons, 43 butchery recipes and 15 textile recipes.
 - New livestock: llamas and guinea pigs.
 - New wild herds: bears, bison, foxes and wolves.
 - Vanilla cows, chickens, sheep and deer use the new models.
 
 Still based on Toolkit or vanilla content:
 
-- Meats, leather and wool are the vanilla ones. Only duck and turkey eggs are unique.
+- On the ground, the new resources use the vanilla models of meat, leather, wool and ale. Their icons are new.
 - Sounds are the vanilla ones. Goats use the sheep sound, ducks and turkeys use the chicken sound, and bison use the cow sound. The other new animals are silent.
 - Bears, wolves and foxes behave like any other wild herd: they roam, rest and can be hunted. They do not attack citizens or livestock, because the Mod Kit has no setting for that.
 
 ## Animals
 
 ### Livestock
-| Animal | Models | Products |
-| --- | --- | --- |
-| Chickens (vanilla) | 8 | Chicken meat, eggs |
-| Cows (vanilla) | 5 | Beef, leather |
-| Donkeys | 4 | Leather |
-| Ducks | 5 | Chicken meat, duck eggs |
-| Goats | 7 | Mutton, leather |
-| Guinea pigs | 5 | Chicken meat |
-| Horses | 6 | Venison, leather |
-| Llamas | 4 | Mutton, leather, wool |
-| Pigs | 6 | Beef, leather |
-| Rabbits | 6 | Chicken meat |
-| Sheep (vanilla) | 6 | Mutton, wool |
-| Turkeys | 4 | Chicken meat, turkey eggs |
+| Animal | Models | While alive | When slaughtered (twice as much as in the wild) |
+| --- | --- | --- | --- |
+| Chicken | 8 | Eggs | Raw meat, feathers |
+| Cow | 5 | Milk | Raw meat, skin |
+| Donkey | 4 | Milk | Raw meat, skin |
+| Duck | 5 | Duck eggs | Raw meat, feathers |
+| Goat | 7 | Milk | Raw meat, skin |
+| Guinea Pig | 5 | None | Raw meat |
+| Horse | 6 | None | Raw meat, skin |
+| Llama | 4 | Milk | Raw meat, skin, llama wool |
+| Pig | 6 | None | Raw meat, skin |
+| Rabbit | 6 | None | Raw meat, skin |
+| Sheep | 6 | Wool | Raw meat, skin |
+| Turkey | 4 | Turkey eggs | Raw meat, feathers |
 
 ### Wild herds
 | Herd | Models | Animals per herd | Herds on a small / medium / large map | Lives in | Products |
 | --- | --- | --- | --- | --- | --- |
-| Bears | 2 | 1 | 1 / 1 / 4 | Forest | Venison, leather |
-| Bison | 4 | 3 to 6 | 1 / 1 / 4 | Open land | Beef, leather |
-| Chickens | 8 | 3 to 5 | 1 / 4 / 4 | Open land | Unchanged |
-| Cows | 5 | 2 to 4 | 1 / 4 / 4 | Open land | Unchanged |
-| Deer (vanilla) | 5 | 4 to 7 | 9 / 16 / 36 | Forest | Venison, leather |
-| Foxes | 3 | 1 to 2 | 1 / 4 / 4 | Forest | Leather |
-| Horses | 6 | 2 to 4 | 1 / 4 / 4 | Open land | Unchanged |
-| Pigs | 6 | 3 to 5 | 1 / 4 / 4 | Forest | Unchanged |
-| Sheep | 6 | 3 to 5 | 1 / 4 / 4 | Open land | Unchanged |
-| Wolves | 4 | 2 to 4 | 1 / 1 / 4 | Forest | Leather |
+| Bears | 2 | 1 | 1 / 1 / 4 | Forest | Raw meat, skin |
+| Bison | 4 | 3 to 6 | 1 / 1 / 4 | Open land | Raw meat, skin |
+| Chickens | 8 | 3 to 5 | 1 / 4 / 4 | Open land | Raw meat, feathers |
+| Cows | 5 | 2 to 4 | 1 / 4 / 4 | Open land | Raw meat, skin |
+| Deer (vanilla) | 5 | 4 to 7 | 9 / 16 / 36 | Forest | Raw meat, skin |
+| Foxes | 3 | 1 to 2 | 1 / 4 / 4 | Forest | Raw meat, skin |
+| Horses | 6 | 2 to 4 | 1 / 4 / 4 | Open land | Raw meat, skin |
+| Pigs | 6 | 3 to 5 | 1 / 4 / 4 | Forest | Raw meat, skin |
+| Sheep | 6 | 3 to 5 | 1 / 4 / 4 | Open land | Raw meat, skin |
+| Wolves | 4 | 2 to 4 | 1 / 1 / 4 | Forest | Raw meat, skin |
 
 Every herd has a single species. Up to 0.5.1 there were 16, 36 or 64 herds of each species, so different herds ended up in the same place. Now there are at most 18, 43 or 72 herds in total. The Mod Kit has no setting that forbids two herds from crossing, so it can still happen from time to time.
 
@@ -63,6 +66,99 @@ To change how many animals there are, edit `_minAnimals` and `_maxAnimals` in th
 
 All the livestock above can appear at the start of a game when the difficulty gives you animals (Easy).
 
+## Production
+
+Start a new game with this version. It changes what the storage buildings and the citizens can carry, and saved games from older versions may not adapt well.
+
+### Drops
+Each animal drops this amount when it dies. The first number is for workers without education and the second for educated ones. Livestock drops it twice.
+
+| Animal | Raw meat | Skins | Skins for a batch of leather |
+| --- | --- | --- | --- |
+| Chicken | 5 to 7 | 0 | - |
+| Duck | 7 to 9 | 0 | - |
+| Turkey | 14 to 18 | 0 | - |
+| Guinea Pig | 5 to 7 | 0 | - |
+| Rabbit | 8 to 10 | 1 | 12 |
+| Goat | 35 to 45 | 2 | 6 |
+| Sheep | 55 to 70 | 2 to 3 | 5 |
+| Llama | 70 to 85 | 2 to 3 | 5 |
+| Pig | 35 to 45 | 1 to 2 | 5 |
+| Donkey | 75 to 90 | 3 to 4 | 5 |
+| Horse | 60 to 75 | 3 to 4 | 5 |
+| Cow | 90 to 110 | 4 to 5 | 4 |
+| Deer | 110 to 140 | 3 to 4 | 5 |
+| Bear | 170 to 210 | 5 to 6 | 3 |
+| Bison | 230 to 280 | 6 to 8 | 3 |
+| Fox | 14 to 18 | 1 to 2 | 8 |
+| Wolf | 28 to 36 | 2 to 3 | 6 |
+
+Chickens, ducks and turkeys also drop 3 to 4 feathers, and llamas 4 to 5 llama wool (livestock twice). Guinea pigs have no usable skin. Animals that die of old age drop nothing, as in the vanilla game.
+
+### Butchery
+In the food menu. One or two Butchers. Costs 32 logs, 32 stone and 8 iron. Pick the product in the building's window. Production stops at the food limit.
+
+- **Prepared meat**, one recipe for each of the 17 animals: 100 raw meat gives 120 to 140 (40 gives 48 to 56 for chicken, duck, turkey, guinea pig, rabbit and fox).
+- **Meals** give more food for each unit of meat and sell for a higher price. Their batches are smaller or need a second ingredient, so they take more work:
+
+| Meal | Ingredients (raw meat) | Result |
+| --- | --- | --- |
+| Sausages | 50 Pig; 50 Donkey; 50 Horse | 64 to 76 |
+| Cured Meat | 60 Cow, 4 Firewood; 60 Sheep, 4 Firewood; 60 Goat, 4 Firewood; 60 Donkey, 4 Firewood; 60 Horse, 4 Firewood; 60 Bison, 4 Firewood; 60 Bear, 4 Firewood | 76 to 90 |
+| Smoked Ham | 60 Pig, 4 Firewood | 78 to 92 |
+| Roast Chicken | 40 Chicken, 2 Firewood | 52 to 62 |
+| Duck Confit | 40 Duck, 2 Firewood | 52 to 62 |
+| Roast Turkey | 40 Turkey, 2 Firewood | 52 to 62 |
+| Rabbit Stew | 40 Rabbit, 20 Roots | 72 to 84 |
+| Grilled Skewers | 40 Guinea Pig, 2 Firewood | 52 to 62 |
+| Jerky | 50 Deer; 50 Llama; 50 Bison | 64 to 76 |
+| Meat Pie | 40 Goat, 20 Wheat; 40 Chicken, 20 Wheat | 76 to 90 |
+| Beef Stew | 60 Cow, 20 Potato | 98 to 116 |
+| Mutton Stew | 60 Sheep, 20 Cabbage | 98 to 116 |
+| Hunter's Stew | 40 Wolf, 10 Mushroom; 40 Fox, 10 Mushroom; 40 Bear, 10 Mushroom | 64 to 76 |
+
+A pasture or a hunting lodge without a butchery gives no meat to eat, so build one early. Raw meat takes up space in the barns until it is prepared.
+
+### Textile Treatment
+In the resources menu. One or two Tanners. Costs 40 logs, 40 stone and 12 iron.
+
+- **Leather**: one recipe for each of the 13 skins. Each batch gives 4 to 6 leather, and the smaller the animal, the more skins it takes (see the table above).
+- **Wool**: 5 llama wool gives 6 wool.
+- **Winter coat**: 2 leather and 6 feathers give 1 to 2 coats.
+
+### Livestock
+Estimates for a full 20 x 20 pasture, for a year, calculated from the settings and not measured in the game:
+
+| Animal | Capacity | Slaughtered | Raw meat | As prepared meat | Milk, eggs or wool | Skins | Feathers | Years to fill from 8 animals |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Chicken | 66 | 34 % (22) | 268 | 349 | 792 | 0 | 157 | 7.2 |
+| Duck | 66 | 33 % (22) | 345 | 448 | 528 | 0 | 151 | 7.7 |
+| Turkey | 50 | 31 % (16) | 500 | 650 | 300 | 0 | 109 | 6.6 |
+| Cow | 20 | 24 % (5) | 943 | 1226 | 480 | 42 | 0 | 4.0 |
+| Donkey | 20 | 21 % (4) | 682 | 887 | 300 | 29 | 0 | 4.2 |
+| Goat | 33 | 26 % (9) | 697 | 907 | 528 | 35 | 0 | 5.5 |
+| Llama | 25 | 26 % (6) | 997 | 1296 | 400 | 32 | 0 | 4.6 |
+| Sheep | 25 | 26 % (6) | 805 | 1047 | 120 | 32 | 0 | 4.6 |
+| Pig | 33 | 58 % (19) | 1543 | 2005 | 0 | 58 | 0 | 2.4 |
+| Horse | 20 | 49 % (10) | 1322 | 1718 | 0 | 69 | 0 | 1.7 |
+| Rabbit | 66 | 95 % (62) | 1125 | 1462 | 0 | 125 | 0 | 2.2 |
+| Guinea Pig | 66 | 107 % (71) | 849 | 1104 | 0 | 0 | 0 | 1.9 |
+
+- The game slaughters the oldest adult each time the pasture goes over its limit. It has no setting to slaughter a percentage at once. The birth rate is set so that this adds up to about 20 to 35 % of the herd every year for the animals that give milk, eggs or wool, and to 50 % or more for the others.
+- To slaughter a part of the herd at once, lower the limit in the pasture's window. For example, set it to 75 % of the capacity and raise it again later.
+- Each birth is always a single baby, so the animals that give nothing while alive reproduce by giving birth more often.
+- Each type of livestock can only have one product while alive. That is why feathers and llama wool come when the animal is slaughtered.
+
+### Changing the balance
+The numbers are in `tools/economia_datos.py`. After editing them, run this from the project folder. It needs Python with Pillow and the Mod Kit folder:
+
+```
+python tools/generar_materiales.py --mod BetterAnimalsMod --kit ../BanishedKit_1.0.7.170910
+```
+
+### Other mods
+Raw meats use the `Custom0` category, and skins, feathers and llama wool use `Custom1`. To store and trade them, this mod replaces a part of `Citizen.rsc`, `StorageBarn.rsc`, `StorageCart.rsc` and `TradingPost.rsc`. Another mod that replaces the same parts, or that uses those two categories, will conflict with this one. Barns added by other mods will not accept the new resources unless they accept those categories.
+
 ## Build and Run
 You need the [Banished Mod Kit](https://shiningrocksoftware.com/game/mods/) 1.0.7.
 
@@ -73,7 +169,8 @@ You need the [Banished Mod Kit](https://shiningrocksoftware.com/game/mods/) 1.0.
 If you had built an older version, delete `BetterAnimalsMod/bin` and `BetterAnimalsMod/Build` first so that everything is compiled again.
 
 ## Project Structure
-- `BetterAnimalsMod/Template`: animals, herds and raw materials.
+- `BetterAnimalsMod/Template`: animals, herds, raw materials and buildings.
+- `BetterAnimalsMod/Profession` and `BetterAnimalsMod/BuildingToolbar.rsc`: the new workers and menu buttons.
 - `BetterAnimalsMod/Models`: `.fbx` models with their `*Mesh.rsc` and `*Anims.rsc` files.
 - `BetterAnimalsMod/Models/MaterialInstance`: materials and textures. Each material has the same name as the material inside its `.fbx`.
 - `BetterAnimalsMod/UI`: names and icons.
@@ -82,6 +179,9 @@ If you had built an older version, delete `BetterAnimalsMod/bin` and `BetterAnim
 - `tools/animales_datos.py`: shapes and colors of those animals.
 - `tools/generar_vacas.py`: Blender script that creates the cows. The other script also needs it.
 - `tools/animaciones.py`: how each species moves. Both scripts use it.
+- `tools/generar_edificios.py`: Blender script that creates the two buildings and their textures.
+- `tools/economia_datos.py`: drops, recipes and livestock numbers.
+- `tools/generar_materiales.py`: writes the resources, recipes, building files, names and icons from those numbers.
 
 ### Models
 Files are named `BA_<Animal><number>`, such as `BA_Horse3`, and the number matches the reference image. Cows are `BA_CowP1` to `BA_CowP5`. Deer are `BA_Deer1` to `BA_Deer3` (stags), `BA_Deer4` (fawn) and `BA_Deer5` (doe).
@@ -108,6 +208,7 @@ Each `.fbx` has three versions of the model, and its `*Mesh.rsc` says up to whic
 ```
 blender -b --python tools/generar_animales.py -- --mod BetterAnimalsMod --solo Horse,Bear2
 blender -b --python tools/generar_vacas.py -- --mod BetterAnimalsMod
+blender -b --python tools/generar_edificios.py -- --mod BetterAnimalsMod
 ```
 
 `--solo` limits the first script to some species or models. Add `--iconos` to draw the menu icons again.
@@ -142,11 +243,17 @@ The game moves an animal by the distance its `root` node travels during `Walk`. 
 To restore the vanilla deer, remove `Template/WildAnimalDeer.rsc`. To restore vanilla cows, chickens or sheep in pastures, remove `Template/LivestockCow.rsc`, `Template/LivestockChicken.rsc` or `Template/LivestockSheep.rsc`, along with its line in `farmAnimalsResources.rsc`.
 
 ## Next Steps
-- Unique materials for each animal.
 - Sounds for the silent animals.
-- Special meals and workstations.
+- Models on the ground for the new resources.
 
 ## Changelog
+### 0.6.0
+- Raw meat and prepared meat for the 17 animals, 13 meals, 13 skins, feathers, llama wool and four kinds of milk. The animals no longer drop vanilla meat or leather.
+- New Butchery, with Butchers, and Textile Treatment, with Tanners.
+- Livestock gives milk, eggs or wool while alive, and twice the meat and skins of a wild animal when slaughtered.
+- New birth rates, ages and space for all the livestock: slower for the animals that give something while alive, faster for the others.
+- Raw meat and skins can be stored in barns, carried by citizens and sold at the trading post.
+
 ### 0.5.2
 - Fixed the lighting: the sun did not light the models, so they looked flat and dark.
 - Lighter colors, and new textures with fur, wool and feathers.

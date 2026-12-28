@@ -52,16 +52,19 @@ AnimalDescription animal
 {
 	ComponentDescription _rawMaterial
 	[
-		"Template/RawMaterialChicken.rsc"
+		"Template/RawMaterialRawDuck.rsc"
+		"Template/RawMaterialFeathers.rsc"
+		"Template/RawMaterialRawDuck.rsc"
+		"Template/RawMaterialFeathers.rsc"
 	]
 	
 	int _roamSize = 5;
 	int _requiredArea = 6;
 	
-	float _maxAge = 4.0;
+	float _maxAge = 6.0;
 	float _maxAgeTolerance = 0.25;
 	float _ageForOffspring = 0.4;
-	float _offspringTerm = 0.25;
+	float _offspringTerm = 0.72;
 	float _offsprintTermTolerance = 0.20;
 }
 
@@ -99,7 +102,7 @@ ModelDescription model
 
 LivestockDescription livestock
 {
-	ComponentDescription _additionalRawMaterial = "Template\RawMaterialDuckEgg.rsc";
+	ComponentDescription _additionalRawMaterial = "Template/RawMaterialDuckEgg.rsc";
 	float _additionalCreateInMonths = 1.5;
 	ResourceLimit _resourceLimit = Food;
 }

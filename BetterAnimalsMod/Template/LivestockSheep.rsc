@@ -50,18 +50,21 @@ SelectDescription select
 
 AnimalDescription animal
 {
-	ComponentDescription _rawMaterial 
+	ComponentDescription _rawMaterial
 	[
-		"Template/RawMaterialMutton.rsc"
+		"Template/RawMaterialRawSheep.rsc"
+		"Template/RawMaterialSheepSkin.rsc"
+		"Template/RawMaterialRawSheep.rsc"
+		"Template/RawMaterialSheepSkin.rsc"
 	]
 	
 	int _roamSize = 5;
 	int _requiredArea = 16;
 	
-	float _maxAge = 6.0;
+	float _maxAge = 8.0;
 	float _maxAgeTolerance = 1.0;
 	float _ageForOffspring = 0.8;
-	float _offspringTerm = 0.6;
+	float _offspringTerm = 0.85;
 	float _offsprintTermTolerance = 0.20;
 }
 
@@ -101,12 +104,9 @@ ModelDescription model
 	bool _randomIndex = true;
 }
 
-LivestockDescription livestock 
-{ 
-	ComponentDescription _additionalRawMaterial = "Template\RawMaterialWool.rsc";
-	float _additionalCreateInMonths = 3.0;
-
-	// this should probably be Textile, but is being left as food so the base game
-	// is unchanged. Modders will definately want to change this...
-	ResourceLimit _resourceLimit = Food; 
+LivestockDescription livestock
+{
+	ComponentDescription _additionalRawMaterial = "Template/RawMaterialWool.rsc";
+	float _additionalCreateInMonths = 2.5;
+	ResourceLimit _resourceLimit = Textile;
 }

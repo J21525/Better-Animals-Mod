@@ -53,10 +53,10 @@ ModelDescription model
 
 AnimalDescription animal
 {
-	ComponentDescription _rawMaterial 
+	ComponentDescription _rawMaterial
 	[
-		"Template/RawMaterialVenison.rsc"
-		"Template/RawMaterialLeather.rsc"
+		"Template/RawMaterialRawDeer.rsc"
+		"Template/RawMaterialDeerSkin.rsc"
 	]
 
 	int _roamSize = 8;
@@ -79,5 +79,3 @@ CharacterDescription character
 	float _defaultAnimationBlendTime = 1.2;
 	float _minHeight = -1.2;
 }
-
-
